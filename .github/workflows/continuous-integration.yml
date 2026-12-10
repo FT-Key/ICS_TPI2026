@@ -275,10 +275,10 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: |
-          body=$(curl -s -u "$SONAR_TOKEN:" https://sonarcloud.io/api/authentication/validate)
+          body=$(curl -s -u "$SONAR_TOKEN:" https://sonarqube.us/api/authentication/validate)
           echo "Respuesta de /api/authentication/validate: $body"
           if ! echo "$body" | grep -q '"valid":true'; then
-            echo "::error::SONAR_TOKEN no es valido para sonarcloud.io. Regenerarlo en My Account > Security (User Token) y recargarlo con: gh secret set SONAR_TOKEN"
+            echo "::error::SONAR_TOKEN no es valido para sonarqube.us (region US). Regenerarlo en My Account > Security y recargarlo con: gh secret set SONAR_TOKEN"
             exit 1
           fi
 
@@ -298,7 +298,7 @@ jobs:
           dotnet sonarscanner begin \
             /k:"FT-Key_ICS_TPI2026" \
             /o:"ft-key" \
-            /d:sonar.host.url="https://sonarcloud.io" \
+            /d:sonar.host.url="https://sonarqube.us" \
             /d:sonar.token="$SONAR_TOKEN" \
             /d:sonar.sources="ICS_TPI2026_backend" \
             /d:sonar.tests="ICS_TPI2026_backend" \
