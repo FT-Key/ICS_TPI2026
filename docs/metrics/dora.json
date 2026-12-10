@@ -1,0 +1,201 @@
+﻿{
+    "generadoEn":  "2026-12-10T20:19:11Z",
+    "repositorio":  "FT-Key/ICS_TPI2026",
+    "deploymentFrequency":  {
+                                "exitosos":  4,
+                                "total":  5,
+                                "primerDeploy":  "2026-10-20",
+                                "ultimoDeploy":  "2026-11-20",
+                                "ventanaObservacionDias":  51,
+                                "porSemana":  0.55,
+                                "porSemanaVentanaActiva":  0.9,
+                                "categoria":  "Medium (1/mes a 1/semana)"
+                            },
+    "changeLeadTime":  {
+                           "muestra":  4,
+                           "medianaHs":  1.45,
+                           "mediaHs":  7.0249999999999995,
+                           "categoria":  "High (1 h a 1 dia)",
+                           "detalle":  [
+                                           {
+                                               "Pr":  11,
+                                               "Rama":  "main",
+                                               "Deploy":  "2026-10-20 20:55",
+                                               "Horas":  0.05
+                                           },
+                                           {
+                                               "Pr":  13,
+                                               "Rama":  "main",
+                                               "Deploy":  "2026-10-20 21:13",
+                                               "Horas":  0.36
+                                           },
+                                           {
+                                               "Pr":  17,
+                                               "Rama":  "main",
+                                               "Deploy":  "2026-10-21 22:01",
+                                               "Horas":  25.15
+                                           },
+                                           {
+                                               "Pr":  41,
+                                               "Rama":  "development",
+                                               "Deploy":  "2026-11-20 20:29",
+                                               "Horas":  2.54
+                                           }
+                                       ]
+                       },
+    "timeToRestore":  {
+                          "main":  {
+                                       "muestra":  1,
+                                       "medianaHs":  0.486,
+                                       "mediaHs":  0.486,
+                                       "categoria":  "Elite (\u003c 1 h)"
+                                   },
+                          "pullRequest":  {
+                                              "muestra":  15,
+                                              "medianaHs":  0.262,
+                                              "mediaHs":  0.41993333333333333,
+                                              "categoria":  "Elite (\u003c 1 h)"
+                                          },
+                          "global":  {
+                                         "muestra":  16,
+                                         "medianaHs":  0.27,
+                                         "mediaHs":  0.4240625,
+                                         "categoria":  "Elite (\u003c 1 h)"
+                                     },
+                          "detalle":  [
+                                          {
+                                              "Ambito":  "pull-request",
+                                              "Workflow":  "Continuous Integration",
+                                              "Rama":  "feature/tp3-ci-setup",
+                                              "Fallo":  "2026-10-02 16:29",
+                                              "Verde":  "2026-10-02 16:32",
+                                              "Horas":  0.056
+                                          },
+                                          {
+                                              "Ambito":  "pull-request",
+                                              "Workflow":  "Continuous Integration",
+                                              "Rama":  "fix/frontend-lint",
+                                              "Fallo":  "2026-10-02 16:55",
+                                              "Verde":  "2026-10-02 16:59",
+                                              "Horas":  0.062
+                                          },
+                                          {
+                                              "Ambito":  "pull-request",
+                                              "Workflow":  "Continuous Integration",
+                                              "Rama":  "feature/tp3-docker",
+                                              "Fallo":  "2026-10-02 17:18",
+                                              "Verde":  "2026-10-02 18:54",
+                                              "Horas":  1.6
+                                          },
+                                          {
+                                              "Ambito":  "pull-request",
+                                              "Workflow":  "Continuous Integration",
+                                              "Rama":  "feature/tp3-docker",
+                                              "Fallo":  "2026-10-02 17:47",
+                                              "Verde":  "2026-10-02 18:54",
+                                              "Horas":  1.122
+                                          },
+                                          {
+                                              "Ambito":  "pull-request",
+                                              "Workflow":  "Continuous Integration",
+                                              "Rama":  "feature/tp3-docker",
+                                              "Fallo":  "2026-10-02 18:47",
+                                              "Verde":  "2026-10-02 18:54",
+                                              "Horas":  0.125
+                                          },
+                                          {
+                                              "Ambito":  "pull-request",
+                                              "Workflow":  "Continuous Integration",
+                                              "Rama":  "development",
+                                              "Fallo":  "2026-10-20 20:22",
+                                              "Verde":  "2026-10-20 20:52",
+                                              "Horas":  0.501
+                                          },
+                                          {
+                                              "Ambito":  "main",
+                                              "Workflow":  "Build and Deploy to Azure App Service (Publish Profile)",
+                                              "Rama":  "main",
+                                              "Fallo":  "2026-10-20 20:25",
+                                              "Verde":  "2026-10-20 20:55",
+                                              "Horas":  0.486
+                                          },
+                                          {
+                                              "Ambito":  "pull-request",
+                                              "Workflow":  "Continuous Integration",
+                                              "Rama":  "fix/AT-01-bola-orders",
+                                              "Fallo":  "2026-10-24 19:34",
+                                              "Verde":  "2026-10-24 19:40",
+                                              "Horas":  0.106
+                                          },
+                                          {
+                                              "Ambito":  "pull-request",
+                                              "Workflow":  "Continuous Integration",
+                                              "Rama":  "chore/self-hosted-runner-wsl",
+                                              "Fallo":  "2026-11-16 00:31",
+                                              "Verde":  "2026-11-16 00:47",
+                                              "Horas":  0.262
+                                          },
+                                          {
+                                              "Ambito":  "pull-request",
+                                              "Workflow":  "Continuous Integration",
+                                              "Rama":  "test/ajustes-dominio-contrato",
+                                              "Fallo":  "2026-11-20 16:32",
+                                              "Verde":  "2026-11-20 16:58",
+                                              "Horas":  0.436
+                                          },
+                                          {
+                                              "Ambito":  "pull-request",
+                                              "Workflow":  "Continuous Integration",
+                                              "Rama":  "test/unit-listado-productos",
+                                              "Fallo":  "2026-11-20 16:48",
+                                              "Verde":  "2026-11-20 17:03",
+                                              "Horas":  0.258
+                                          },
+                                          {
+                                              "Ambito":  "pull-request",
+                                              "Workflow":  "Continuous Integration",
+                                              "Rama":  "test/unit-add-product",
+                                              "Fallo":  "2026-11-20 16:48",
+                                              "Verde":  "2026-11-20 17:01",
+                                              "Horas":  0.209
+                                          },
+                                          {
+                                              "Ambito":  "pull-request",
+                                              "Workflow":  "Continuous Integration",
+                                              "Rama":  "test/integration-infra",
+                                              "Fallo":  "2026-11-20 16:49",
+                                              "Verde":  "2026-11-20 17:06",
+                                              "Horas":  0.278
+                                          },
+                                          {
+                                              "Ambito":  "pull-request",
+                                              "Workflow":  "Continuous Integration",
+                                              "Rama":  "test/unit-add-order",
+                                              "Fallo":  "2026-11-20 16:49",
+                                              "Verde":  "2026-11-20 17:00",
+                                              "Horas":  0.176
+                                          },
+                                          {
+                                              "Ambito":  "pull-request",
+                                              "Workflow":  "Continuous Integration",
+                                              "Rama":  "test/integration-products",
+                                              "Fallo":  "2026-11-20 16:50",
+                                              "Verde":  "2026-11-20 17:09",
+                                              "Horas":  0.322
+                                          },
+                                          {
+                                              "Ambito":  "pull-request",
+                                              "Workflow":  "Continuous Integration",
+                                              "Rama":  "development",
+                                              "Fallo":  "2026-11-20 19:16",
+                                              "Verde":  "2026-11-20 20:04",
+                                              "Horas":  0.786
+                                          }
+                                      ]
+                      },
+    "changeFailureRate":  {
+                              "fallidos":  1,
+                              "total":  5,
+                              "porcentaje":  20
+                          }
+}
