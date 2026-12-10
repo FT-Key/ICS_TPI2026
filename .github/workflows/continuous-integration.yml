@@ -271,7 +271,19 @@ jobs:
         working-directory: ICS_TPI2026_backend
         run: dotnet restore Dsw2025Tpi.sln
 
+      - name: Validar SONAR_TOKEN
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          body=$(curl -s -u "$SONAR_TOKEN:" https://sonarcloud.io/api/authentication/validate)
+          echo "Respuesta de /api/authentication/validate: $body"
+          if ! echo "$body" | grep -q '"valid":true'; then
+            echo "::error::SONAR_TOKEN no es valido para sonarcloud.io. Regenerarlo en My Account > Security (User Token) y recargarlo con: gh secret set SONAR_TOKEN"
+            exit 1
+          fi
+
       - name: Iniciar analisis Sonar
+        id: sonar-begin
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           EVENT_NAME: ${{ github.event_name }}
@@ -309,7 +321,7 @@ jobs:
         run: bash scripts/ci/run-dotnet-tests.sh Integration sonar-integration coverlet.runsettings
 
       - name: Verificar reporte de cobertura generado
-        if: always()
+        if: always() && steps.sonar-begin.outcome == 'success'
         run: |
           count=$(find ICS_TPI2026_backend/TestResults -name 'coverage.opencover.xml' 2>/dev/null | wc -l)
           echo "Reportes OpenCover encontrados: $count"
@@ -319,7 +331,7 @@ jobs:
           fi
 
       - name: Cerrar analisis Sonar
-        if: always()
+        if: always() && steps.sonar-begin.outcome == 'success'
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: dotnet sonarscanner end /d:sonar.token="$SONAR_TOKEN"
