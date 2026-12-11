@@ -14,8 +14,10 @@
 
 set -euo pipefail
 
-category="${1:?Uso: run-dotnet-tests.sh <Unit|Integration> <prefijo>}"
-prefix="${2:?Uso: run-dotnet-tests.sh <Unit|Integration> <prefijo>}"
+category="${1:?Uso: run-dotnet-tests.sh <Unit|Integration> <prefijo> [runsettings]}"
+prefix="${2:?Uso: run-dotnet-tests.sh <Unit|Integration> <prefijo> [runsettings]}"
+# Runsettings opcional, relativo a ICS_TPI2026_backend (ej: coverlet.runsettings).
+runsettings="${3:-}"
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 backend_dir="$repo_root/ICS_TPI2026_backend"
@@ -23,6 +25,11 @@ results_dir="$backend_dir/TestResults"
 
 cd "$backend_dir"
 mkdir -p "$results_dir"
+
+settings_args=()
+if [ -n "$runsettings" ]; then
+  settings_args=(--settings "$runsettings")
+fi
 
 while IFS= read -r project; do
   # Solo proyectos de prueba (Dsw2025Tpi.Tests*), sin importar cuantos se agreguen.
@@ -34,6 +41,7 @@ while IFS= read -r project; do
 
   dotnet test "$project" -c Release --no-restore \
     --filter "Category=$category" \
+    "${settings_args[@]}" \
     --logger "trx;LogFileName=$prefix-$name.trx" \
     --logger "junit;LogFilePath=$results_dir/$prefix-$name.xml" \
     --collect:"XPlat Code Coverage" \

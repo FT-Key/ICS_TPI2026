@@ -235,6 +235,110 @@ jobs:
       - run: npm ci
       - run: npm run lint -- --max-warnings 0
 
+  # Analisis estatico de SonarCloud (Eje 1 del TP5).
+  # Corre en ubuntu-latest: en un repo publico no se factura y no depende del runner
+  # self-hosted de WSL. Arranca como informativo: NO esta en el ruleset todavia.
+  sonar-analysis:
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref_name == 'development')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Historia completa: el scanner la usa para el blame por linea.
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('ICS_TPI2026_backend/*/*.csproj') }}
+          restore-keys: |
+            nuget-${{ runner.os }}-
+
+      - name: Instalar SonarScanner para .NET
+        run: dotnet tool install --global dotnet-sonarscanner
+
+      - name: Restaurar paquetes
+        working-directory: ICS_TPI2026_backend
+        run: dotnet restore Dsw2025Tpi.sln
+
+      - name: Validar SONAR_TOKEN
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          body=$(curl -s -u "$SONAR_TOKEN:" https://sonarqube.us/api/authentication/validate)
+          echo "Respuesta de /api/authentication/validate: $body"
+          if ! echo "$body" | grep -q '"valid":true'; then
+            echo "::error::SONAR_TOKEN no es valido para sonarqube.us (region US). Regenerarlo en My Account > Security y recargarlo con: gh secret set SONAR_TOKEN"
+            exit 1
+          fi
+
+      # begin/build/end deben correr en la carpeta que contiene el .sln, para que
+      # el scanner for .NET asocie los proyectos (ProjectGuid / solucion).
+      - name: Iniciar analisis Sonar
+        id: sonar-begin
+        working-directory: ICS_TPI2026_backend
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_BRANCH: ${{ github.head_ref }}
+          PR_BASE: ${{ github.base_ref }}
+        run: |
+          EXTRA=""
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            EXTRA="/d:sonar.pullrequest.key=$PR_NUMBER /d:sonar.pullrequest.branch=$PR_BRANCH /d:sonar.pullrequest.base=$PR_BASE"
+          fi
+          dotnet sonarscanner begin \
+            /k:"FT-Key_ICS_TPI2026" \
+            /o:"ft-key" \
+            /d:sonar.host.url="https://sonarqube.us" \
+            /d:sonar.token="$SONAR_TOKEN" \
+            /d:sonar.sourceEncoding="UTF-8" \
+            /d:sonar.test.inclusions="**/Dsw2025Tpi.Tests*/**/*.cs" \
+            /d:sonar.exclusions="**/Migrations/**,**/bin/**,**/obj/**,**/TestResults/**" \
+            /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml" \
+            /d:sonar.coverage.exclusions="**/Migrations/**,**/Program.cs,**/Dsw2025Tpi.Tests*/**,**/*.Designer.cs" \
+            $EXTRA
+
+      - name: Compilar sin incremental
+        working-directory: ICS_TPI2026_backend
+        run: dotnet build Dsw2025Tpi.sln --no-restore --no-incremental -c Release
+
+      # Se reusa el mismo script del CI para que el analisis mida exactamente la
+      # misma suite que los checks obligatorios, solo que en formato OpenCover.
+      - name: Pruebas unitarias con cobertura OpenCover
+        run: bash scripts/ci/run-dotnet-tests.sh Unit sonar-unit coverlet.runsettings
+
+      - name: Pruebas de integracion con cobertura OpenCover
+        run: bash scripts/ci/run-dotnet-tests.sh Integration sonar-integration coverlet.runsettings
+
+      - name: Verificar reporte de cobertura generado
+        if: always() && steps.sonar-begin.outcome == 'success'
+        run: |
+          count=$(find ICS_TPI2026_backend/TestResults -name 'coverage.opencover.xml' 2>/dev/null | wc -l)
+          echo "Reportes OpenCover encontrados: $count"
+          if [ "$count" -eq 0 ]; then
+            echo "::error::Coverlet no genero coverage.opencover.xml; Sonar quedaria sin cobertura."
+            exit 1
+          fi
+
+      - name: Cerrar analisis Sonar
+        if: always() && steps.sonar-begin.outcome == 'success'
+        working-directory: ICS_TPI2026_backend
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: dotnet sonarscanner end /d:sonar.token="$SONAR_TOKEN"
+
   branch-name-check:
     if: github.event_name == 'pull_request'
     runs-on: [self-hosted, linux, x64, ics-wsl]

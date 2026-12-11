@@ -1,0 +1,54 @@
+{
+  "generadoEn": "2026-12-11T18:39:52.710Z",
+  "formula": "(lineas cubiertas + condiciones cubiertas) / (total lineas + total condiciones)",
+  "reportes": [
+    "integration.cobertura.xml",
+    "regression.cobertura.xml",
+    "unit.cobertura.xml"
+  ],
+  "lineas": {
+    "cubiertas": 681,
+    "total": 900,
+    "porcentaje": 75.67
+  },
+  "condiciones": {
+    "cubiertas": 136,
+    "total": 236,
+    "porcentaje": 57.63
+  },
+  "compuesta": 71.92,
+  "porEnsamblado": [
+    {
+      "assembly": "Dsw2025Tpi.Domain",
+      "lineas": "73/80",
+      "coberturaLineas": 91.3,
+      "ramas": "4/8",
+      "coberturaRamas": 50,
+      "compuesta": 87.5
+    },
+    {
+      "assembly": "Dsw2025Tpi.Application",
+      "lineas": "250/300",
+      "coberturaLineas": 83.3,
+      "ramas": "94/130",
+      "coberturaRamas": 72.3,
+      "compuesta": 80
+    },
+    {
+      "assembly": "Dsw2025Tpi.Api",
+      "lineas": "249/358",
+      "coberturaLineas": 69.6,
+      "ramas": "33/62",
+      "coberturaRamas": 53.2,
+      "compuesta": 67.1
+    },
+    {
+      "assembly": "Dsw2025Tpi.Data",
+      "lineas": "109/162",
+      "coberturaLineas": 67.3,
+      "ramas": "5/36",
+      "coberturaRamas": 13.9,
+      "compuesta": 57.6
+    }
+  ]
+}
