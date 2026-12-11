@@ -282,8 +282,11 @@ jobs:
             exit 1
           fi
 
+      # begin/build/end deben correr en la carpeta que contiene el .sln, para que
+      # el scanner for .NET asocie los proyectos (ProjectGuid / solucion).
       - name: Iniciar analisis Sonar
         id: sonar-begin
+        working-directory: ICS_TPI2026_backend
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           EVENT_NAME: ${{ github.event_name }}
@@ -300,8 +303,7 @@ jobs:
             /o:"ft-key" \
             /d:sonar.host.url="https://sonarqube.us" \
             /d:sonar.token="$SONAR_TOKEN" \
-            /d:sonar.sources="ICS_TPI2026_backend" \
-            /d:sonar.tests="ICS_TPI2026_backend" \
+            /d:sonar.sourceEncoding="UTF-8" \
             /d:sonar.test.inclusions="**/Dsw2025Tpi.Tests*/**/*.cs" \
             /d:sonar.exclusions="**/Migrations/**,**/bin/**,**/obj/**,**/TestResults/**" \
             /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml" \
@@ -332,6 +334,7 @@ jobs:
 
       - name: Cerrar analisis Sonar
         if: always() && steps.sonar-begin.outcome == 'success'
+        working-directory: ICS_TPI2026_backend
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: dotnet sonarscanner end /d:sonar.token="$SONAR_TOKEN"

@@ -283,6 +283,10 @@ Captura del tablero con la lista **Sprint 4** y las tarjetas del TP5 cargadas:
 
 El Sprint 4 se compone de 9 tarjetas `[TP5-01]` … `[TP5-09]` (29 SP) que cubren los tres ejes, el informe y el plan PDCA. Los gráficos de velocidad, Lead Time y permanencia en Review/QA de las secciones 4.1–4.3 son las capturas de las métricas del tablero.
 
+Estado del tablero al cierre: la columna **Done** reúne las **28 tarjetas** de los TP2–TP4, todas con sus *checklists* completos. Cada captura de evidencia (complejidad, velocity, Lead Time, Review/QA, DORA y este informe) quedó además **adjunta a la tarjeta TP5 correspondiente** del tablero.
+
+![Columna Done con las tarjetas completadas](img/tp5/board-done.png)
+
 ---
 
 ## 5. Eje 3 — Rendimiento de entrega DevOps (DORA)
