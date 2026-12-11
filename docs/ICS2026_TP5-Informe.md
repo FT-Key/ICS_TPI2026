@@ -6,7 +6,7 @@
 - **Repositorio:** https://github.com/FT-Key/ICS_TPI2026
 - **Tablero Trello:** https://trello.com/b/0abRcoI7
 - **Dashboard SonarQube Cloud:** https://sonarqube.us/dashboard?id=FT-Key_ICS_TPI2026
-- **Fecha del corte de datos:** 10 de diciembre de 2026
+- **Fecha del corte de datos:** 11 de diciembre de 2026
 - **Rama de este documento:** `feature/tp5-eje1-sonar` (PR #50)
 
 **Integrantes**
@@ -99,7 +99,11 @@ Se aplica **Goal–Question–Metric** (Basili & Rombach): ninguna métrica se r
 - **Configuración versionada:** `sonar-project.properties` (project key, organización, host) y el job `sonar-analysis` de `.github/workflows/continuous-integration.yml`.
 - **Cobertura:** `coverlet.runsettings` fuerza el formato **OpenCover** y `scripts/ci/run-dotnet-tests.sh` reutiliza la misma suite que los checks obligatorios del CI. El análisis corre en `ubuntu-latest` (JDK 21 + `dotnet-sonarscanner`), de modo que no depende del runner self-hosted de WSL.
 
-Los valores de este informe corresponden al análisis estático del proyecto al 10/12/2026. La diferencia entre medir todo el repositorio y medir solo el backend se analiza como discrepancia metodológica en la sección 6.6.
+![Dashboard de SonarQube Cloud: PR #50 con Quality Gate Passed](img/tp5/sonar-pr50.png)
+
+El `begin`/`build`/`end` del scanner se ejecuta desde `ICS_TPI2026_backend`, la carpeta que contiene la solución: así el scanner for .NET asocia cada proyecto al análisis (sin esa condición falla con *"None of the analyzed projects have a valid ProjectGuid"*). Como el PR #50 solo agrega configuración de CI y documentación, Sonar informa **0 líneas nuevas**; las medidas de cobertura (**70,9 %**) y los ratings corresponden al código de backend analizado en la corrida.
+
+Los valores de este informe corresponden al análisis estático del proyecto al 11/12/2026, con el job `sonar-analysis` en verde sobre el PR #50 (Quality Gate OK). La diferencia entre medir todo el repositorio y medir solo el backend se analiza como discrepancia metodológica en la sección 6.6.
 
 ### 3.2 Panorama del proyecto
 
@@ -202,6 +206,8 @@ Desglose por ensamblado:
 | `Dsw2025Tpi.Application` | 250 / 300 | 83,3 % | 94 / 130 | 72,3 % | **80,0 %** |
 | `Dsw2025Tpi.Api` | 249 / 358 | 69,6 % | 33 / 62 | 53,2 % | **67,1 %** |
 | `Dsw2025Tpi.Data` (sin migraciones) | 109 / 162 | 67,3 % | 5 / 36 | 13,9 % | **57,6 %** |
+
+**Contraste con el dashboard.** La corrida del pipeline publicó en SonarQube Cloud el análisis del PR #50 con **Quality Gate OK**. Sobre ese análisis —acotado al **backend .NET**, que es el alcance del Eje 1— el servidor reporta cobertura **70,9 %** (líneas **78,3 %**, condiciones **45,0 %**), **0 bugs**, **0 vulnerabilidades**, **0 code smells** y duplicación **0 %**. Son coherentes con el cálculo local (71,9 %): la diferencia proviene de las **exclusiones de cobertura** que aplica Sonar (`Program.cs`, migraciones y proyectos de test), que quedan fuera del denominador. El inventario de 23 hallazgos de la sección 3.2 corresponde al proyecto completo (frontend y workflows incluidos); la comparación entre ambos alcances se detalla en la sección 6.6.
 
 Lectura de los números:
 

@@ -255,14 +255,19 @@ prefijo del tablero ( TP5-xx ) y las ramas siguen la convención del CI ( feat/ 
 
 ## 12. Checklist de entregables
 
-- [ ] Dashboard público de SonarCloud accesible por enlace
+- [x] Dashboard público de SonarCloud accesible por enlace — `https://sonarqube.us/dashboard?id=FT-Key_ICS_TPI2026` (PR #50 con Quality Gate OK)
 
-- [ ] Tablero Trello con tarjetas TP5 y capturas (velocity, ciclo, permanencia en revisión)
+- [x] Tablero Trello con tarjetas TP5 y capturas (velocity, ciclo, permanencia en revisión) — adjuntas en TP5-03, TP5-04, TP5-05, TP5-07 y TP5-09
 
-- [ ] Tabla DORA (DF, CLT, MTTR) con N y categorización
+- [x] Tabla DORA (DF, CLT, MTTR) con N y categorización
 
-- [ ] Informe PDF: GQM (≥ 2 matrices), comparativo, deuda técnica, plan PDCA de 3 componentes
+- [x] Informe PDF: GQM (≥ 2 matrices), comparativo, deuda técnica, plan PDCA de 3 componentes
 
-- [ ] Discrepancias cátedra vs. industria explicadas en el informe
+- [x] Discrepancias cátedra vs. industria explicadas en el informe
 
-- [ ] Sin atribución a herramientas de IA en el informe (criterio del equipo)
+- [x] Sin atribución a herramientas de IA en el informe (criterio del equipo)
+
+## 13. Estado al cierre
+
+- **Velocity ya es calculable para los cuatro sprints** (TP2 24 SP, TP3 17 SP, TP4 42/40 SP, TP5 29 SP en curso): los SP se leen del `pluginData` de Scrum for Trello (`estimation`) y, si falta, de la etiqueta `SP N` (`scripts/metrics/trello.ps1`).
+- **CI de Sonar en verde.** El job `sonar-analysis` ejecuta `begin`/`build`/`end` desde `ICS_TPI2026_backend` (la carpeta con el `.sln`); antes fallaba con *"None of the analyzed projects have a valid ProjectGuid"*. Se quitaron `sonar.sources`/`sonar.tests`, que el scanner for .NET ignora.
