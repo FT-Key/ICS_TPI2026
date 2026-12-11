@@ -6,7 +6,8 @@
 .DESCRIPTION
     A partir del historial de acciones de cada tarjeta (seccion "Actividad") calcula:
       - Velocity por sprint: SP comprometidos (todas las tarjetas del sprint) vs SP en Done,
-        con el ratio de cumplimiento.
+        con el ratio de cumplimiento. Los SP se toman de la estimacion de Scrum for Trello
+        (pluginData "estimation"); si la tarjeta no tiene pluginData, se usa la etiqueta "SP N".
       - Lead Time del tablero: fecha de entrada a Done - fecha de creacion. Media y mediana.
       - Tiempo en columnas de calidad: permanencia en "In Code Review" e "In QA" y su
         ratio sobre el cycle time (creacion -> Done).
@@ -99,7 +100,7 @@ if (-not $doneList) {
     exit 1
 }
 
-$cards = @(Get-Trello "boards/$BoardId/cards?filter=all&fields=id,name,idList,closed,labels,shortUrl")
+$cards = @(Get-Trello "boards/$BoardId/cards?filter=all&fields=id,name,idList,closed,labels,shortUrl&pluginData=true")
 Write-Host ("Tarjetas: {0} | Listas: {1} | Done: {2}" -f $cards.Count, $lists.Count, $doneList.name) -ForegroundColor DarkGray
 
 $reviewIds = @{}
@@ -167,10 +168,25 @@ foreach ($card in $cards) {
         if ($sprintByLabel.ContainsKey($norm)) { $sprint = $sprintByLabel[$norm]; break }
     }
 
-    $sp = 0
-    foreach ($label in $labels) {
-        if ($label -match '^SP\s*(\d+)') { $sp += [int]$Matches[1] }
+    # Estimacion Scrum-for-Trello (pluginData) con fallback a la etiqueta "SP N".
+    $sp = $null
+    if ($card.pluginData) {
+        $pd = $card.pluginData | Where-Object { $_.idPlugin -eq '6149d0e943dc0e6daef7e28f' } | Select-Object -First 1
+        if ($pd) {
+            try {
+                $est = ($pd.value | ConvertFrom-Json).estimation
+                if ($null -ne $est -and "$est" -ne '') { $sp = [double]$est }
+            } catch { }
+        }
     }
+    if ($null -eq $sp) {
+        $labelSp = 0
+        foreach ($label in $labels) {
+            if ($label -match '^SP\s*(\d+)') { $labelSp += [int]$Matches[1] }
+        }
+        if ($labelSp -gt 0) { $sp = [double]$labelSp }
+    }
+    if ($null -eq $sp) { $sp = 0 }
 
     $leadHours = $null
     if ($doneAt) {
@@ -209,9 +225,9 @@ foreach ($sprintName in @('Sprint 1', 'Sprint 2', 'Sprint 3', 'Sprint 4')) {
         sprint            = $sprintName
         tarjetas          = $items.Count
         tarjetasSinSp     = $sinSp
-        spComprometidos   = [int]$spTotal
-        spCompletados     = [int]$spDone
-        velocity          = [int]$spDone
+        spComprometidos   = [math]::Round([double]$spTotal, 1)
+        spCompletados     = [math]::Round([double]$spDone, 1)
+        velocity          = [math]::Round([double]$spDone, 1)
         ratioCumplimiento = if ($spTotal -gt 0) { [math]::Round(($spDone / [double]$spTotal) * 100, 1) } else { $null }
     }
 }

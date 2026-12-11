@@ -24,7 +24,7 @@
 
 ## Resumen ejecutivo
 
-El sistema se midió en tres dimensiones con datos reproducibles: **producto** (SonarQube Cloud + Roslyn + Coverlet), **proceso** (historial del tablero Trello) y **entrega** (GitHub Actions). El backend .NET está **sano** en mantenibilidad (rating **A**, duplicación **0 %**, **0 bugs** en C#), con la complejidad concentrada en dos hotspots (`Seedwork` y `Program.Main`). La **cobertura compuesta** de las pruebas alcanza **71,9 %** (líneas 75,7 %, condiciones 57,6 %) y el servicio crítico de órdenes queda cubierto al **97,9 %**. En proceso, el Sprint 3 cerró al **95,6 %** de cumplimiento; el Lead Time del tablero es de **4,8 días** (mediana). En entrega, el pipeline es **elite en recuperación** (MTTR 29 min en producción, 16 min en PRs) y **high en frecuencia** (0,54 despliegues/semana), con Deployment Frequency, Change Lead Time de 1,45 h y un **20 % de despliegues fallidos**. El informe cierra con un plan PDCA sobre los tres componentes más complejos.
+El sistema se midió en tres dimensiones con datos reproducibles: **producto** (SonarQube Cloud + Roslyn + Coverlet), **proceso** (historial del tablero Trello) y **entrega** (GitHub Actions). El backend .NET está **sano** en mantenibilidad (rating **A**, duplicación **0 %**, **0 bugs** en C#), con la complejidad concentrada en dos hotspots (`Seedwork` y `Program.Main`). La **cobertura compuesta** de las pruebas alcanza **71,9 %** (líneas 75,7 %, condiciones 57,6 %) y el servicio crítico de órdenes queda cubierto al **97,9 %**. En proceso, los Sprints 1 y 2 cerraron al **100 %** y el Sprint 3 al **95,2 %**; el Sprint 4 (TP5, **29 SP**) está en curso. El Lead Time del tablero es de **4,8 días** (mediana). En entrega, el pipeline es **elite en recuperación** (MTTR 29 min en producción, 16 min en PRs) y **high en frecuencia** (0,54 despliegues/semana), con Deployment Frequency, Change Lead Time de 1,45 h y un **20 % de despliegues fallidos**. El informe cierra con un plan PDCA sobre los tres componentes más complejos.
 
 ---
 
@@ -64,7 +64,7 @@ Este trabajo no agrega funcionalidad de negocio: **mide** lo construido en los T
 
 - El análisis de producto se acota al **backend .NET** (`ICS_TPI2026_backend`). El frontend React, los workflows y el `Dockerfile` aparecen en el proyecto de Sonar porque el análisis recorre todo el repositorio; se separan explícitamente en la sección 7.
 - La muestra DORA es **pequeña** (5 ejecuciones de despliegue). Toda métrica DORA informa su **N**; las medidas de tendencia usan **mediana**, robusta a valores atípicos.
-- Los Sprints 1 y 2 del tablero **no tienen Story Points etiquetados**, por lo que su Velocity no es calculable en SP (sección 4.1). Se reporta el conteo de tarjetas y se documenta la limitación.
+- Los cuatro sprints (TP2–TP5) están estimados con **Scrum Poker**. La estimación se toma del `pluginData` de Trello (`estimation`) y, si falta, de la etiqueta `SP N`. El Sprint 4 (TP5) está **en curso** al cierre (29 SP comprometidos, 0 completados): su ratio de 0 % se lee como avance, no como desempeño final (sección 4.1).
 
 ---
 
@@ -219,17 +219,21 @@ Metodología: se extrajo el historial de **acciones** de cada una de las **144 t
 
 ### 4.1 Velocity del equipo
 
+Los Story Points provienen de la estimación **Scrum Poker** registrada en Trello (`pluginData` del plugin Scrum-for-Trello, campo `estimation`; si la tarjeta no lo tiene, se usa la etiqueta `SP N`). Cada TP del tablero se trata como un sprint.
+
 ![Velocity por sprint](img/tp5/velocity.png)
 
-| Sprint | Tarjetas | Con SP | SP comprometidos (To Do) | SP completados (Done) | Ratio de cumplimiento |
+| Sprint | TP | Tarjetas | SP comprometidos | SP completados (Done) | Ratio de cumplimiento |
 |---|---|---|---|---|---|
-| Sprint 1 | 9 | 0 | — | — | no calculable (sin SP) |
-| Sprint 2 | 6 | 0 | — | — | no calculable (sin SP) |
-| Sprint 3 | 14 | 14 | **45** | **43** | **95,6 %** |
+| Sprint 1 | TP2 | 9 | **24** | **24** | **100 %** |
+| Sprint 2 | TP3 | 6 | **17** | **17** | **100 %** |
+| Sprint 3 | TP4 | 14 | **42** | **40** | **95,2 %** |
+| Sprint 4 | TP5 | 9 | **29** | **0** | en curso |
 
-- **Sprint 3 (único con SP):** 43 de 45 SP completados, **95,6 %** de cumplimiento. La única tarjeta pendiente es de 2 SP.
-- **Sprints 1 y 2:** las 15 tarjetas completaron el flujo (todas en `Done`), pero **no tienen etiqueta de Story Points**, por lo que la Velocity en SP no es calculable. Se reporta el hecho verificable: **9/9** y **6/6** tarjetas terminadas.
-- **Previsibilidad (GQM M1, variación < 15 %):** con un solo sprint estimado no se puede medir la variación entre sprints consecutivos; se cubre reestimando los SP de los Sprints 1 y 2 (sección 9).
+- **Sprints 1 y 2 (TP2 y TP3):** **24/24** y **17/17** SP completados (**100 %**). Todo el alcance planificado de ambos incrementos quedó en `Done`.
+- **Sprint 3 (TP4):** **40 de 42 SP** completados (**95,2 %**). La única tarjeta pendiente es `[TP4-12] Runner self-hosted` (2 SP), que quedó en `Blocked`.
+- **Sprint 4 (TP5):** **29 SP** comprometidos en 9 tarjetas, **0 completados** al cierre: es el sprint **en curso** y materializa el trabajo de este informe.
+- **Previsibilidad (GQM M1, variación < 15 %):** con tres sprints cerrados la Velocity histórica es **24 → 17 → 40 SP**. La variación entre sprints consecutivos **supera el 15 %** (el alcance crece con cada TP), señal de que el equipo planifica por *alcance de entrega* y todavía no por capacidad estabilizada. Es una conclusión medible, no una limitación de datos.
 
 ### 4.2 Lead Time del tablero
 
@@ -425,7 +429,7 @@ Como parte del ciclo *Check* del PDCA, se auditaron los hallazgos de mayor sever
 1. **Producto — el backend está sano.** Mantenibilidad **A**, duplicación **0 %**, cero bugs en C#. La deuda real es baja y está localizada en **dos hotspots de complejidad** (`Seedwork`, `Program.Main`), una mejora de **async** en el arranque y el endurecimiento del `Dockerfile`. El rating de seguridad **E** del proyecto proviene de la capa de entrega (workflows/JS), no del código .NET; el único hallazgo BLOCKER del backend (S6781) resultó un **falso positivo**.
 2. **Cobertura — compuesta 71,9 %.** Líneas 75,7 %, condiciones 57,6 %; el servicio crítico de órdenes llega al 97,9 %. La diferencia entre líneas y compuesta es la ponderación de ramas que introduce Sonar.
 3. **Complejidad — importa medir dos veces.** El método con mayor CC (`Program.Main`, testeabilidad) no es el de mayor complejidad cognitiva (`Seedwork`, mantenibilidad). Cuatro métodos superan CC > 10; los tres componentes del PDCA los cubren.
-4. **Proceso — se entrega, pero la previsibilidad no se puede medir aún.** Sprint 3 cerró al **95,6 %** de cumplimiento; los Sprints 1 y 2 completaron todas sus tarjetas pero **sin SP**, por lo que la Velocity histórica no es calculable. El Lead Time del tablero (**4,8 d** mediana) muestra que la latencia está en la **gestión**, no en el código.
+4. **Proceso — alta terminación, capacidad aún no estabilizada.** Sprints 1 y 2 cerraron al **100 %** y el Sprint 3 al **95,2 %** (40/42 SP); la Velocity histórica **24 → 17 → 40 SP** crece con el alcance de cada TP en lugar de estabilizarse, y el Sprint 4 tiene **29 SP en curso**. El Lead Time del tablero (**4,8 d** mediana) muestra que la latencia está en la **gestión**, no en el código.
 5. **Entrega — pipeline elite en recuperación, high en frecuencia.** MTTR **29 min** en producción y **16 min** en PRs (elite), Change Lead Time **1,45 h** (elite/high), Deployment Frequency **0,54/sem** (high) y **20 % de despliegues fallidos** (proxy CFR). El equipo corrige rápido y entrega rápido una vez que el PR existe; lo que falta es **desplegar con más continuidad** y **reducir la espera en el Backlog**.
 6. **Metodológicamente,** las discrepancias cátedra↔industria no son errores sino **definiciones distintas**: cobertura de líneas vs. compuesta, ciclomática vs. cognitiva, deuda metafórica vs. SQALE, Lead Time de tablero vs. de DORA. El valor del TP5 fue **nombrarlas y reconciliarlas** con evidencia.
 
@@ -433,7 +437,7 @@ Como parte del ciclo *Check* del PDCA, se auditaron los hallazgos de mayor sever
 
 | # | Acción | Impacto | Esfuerzo |
 |---|---|---|---|
-| 1 | Reestimar SP de los Sprints 1 y 2 para calcular la Velocity histórica | Proceso medible | 1 h |
+| 1 | Planificar con capacidad estabilizada (usar la mediana histórica de SP como techo) para bajar la variación entre sprints | Previsibilidad | Cultural |
 | 2 | Refactor `Seedwork` (Strategy) y `Program.Main` (extensiones + hosted service async) | Mantenibilidad + resuelve S6966 | 10–14 h |
 | 3 | Refactor de servicios de consulta (Strategy/Specification) | Testeabilidad | 4 h |
 | 4 | Pin de acciones por SHA y `--ignore-scripts` en workflows; `USER` no root en Docker | Seguridad de la entrega | 3 h |
@@ -459,7 +463,7 @@ Como parte del ciclo *Check* del PDCA, se auditaron los hallazgos de mayor sever
 
 - **Ciclomática (McCabe):** `v(G) = decisiones + 1` (if, for, foreach, while, do, catch, ternario, case, `&&`, `||`, `??`).
 - **Cognitiva:** incremento por estructura de control + penalización por anidamiento; operadores lógicos y saltos suman 1 sin anidar.
-- **Velocity:** `V_sprint = Σ SP en Done` · `Ratio = SP_Done / SP_comprometidos × 100`.
+- **Velocity:** `V_sprint = Σ SP en Done` · `Ratio = SP_Done / SP_comprometidos × 100`. Los SP provienen de la estimación **Scrum Poker** de Trello (`pluginData` o etiqueta `SP N`).
 - **Lead Time del tablero:** `fecha Done − fecha de creación`.
 - **Ratio de calidad:** `T_review+QA / cycle time × 100`.
 - **Cobertura compuesta:** `(líneas cubiertas + condiciones cubiertas) / (total líneas + total condiciones)`.

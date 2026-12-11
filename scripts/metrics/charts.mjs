@@ -49,7 +49,7 @@ function velocityChart() {
   const maxSP = Math.max(10, ...rows.map((r) => Math.max(r.spComprometidos, r.spCompletados)));
   const y = (v) => m.t + ih - (v / maxSP) * ih;
   let b = txt(W / 2, 30, "Velocity por sprint — SP comprometidos vs. completados", { size: 16, anchor: "middle", weight: "bold" });
-  b += txt(W / 2, 46, "Fuente: docs/metrics/trello.json (Sprints 1 a 3)", { size: 11, fill: PAL.sub, anchor: "middle" });
+  b += txt(W / 2, 46, "Fuente: docs/metrics/trello.json — Sprints 1 a 4 (estimación Scrum Poker)", { size: 11, fill: PAL.sub, anchor: "middle" });
   // eje y + grid
   for (let i = 0; i <= 5; i++) {
     const v = (maxSP / 5) * i;
@@ -70,12 +70,16 @@ function velocityChart() {
     } else {
       b += txt(xc + bw / 2, y(r.spComprometidos) - 6, String(r.spComprometidos), { size: 11, fill: PAL.blue, anchor: "middle", weight: "bold" });
       b += txt(xd + bw / 2, y(r.spCompletados) - 6, String(r.spCompletados), { size: 11, fill: PAL.green, anchor: "middle", weight: "bold" });
-      b += txt(cx, y(0) + 34, `ratio ${String(r.ratioCumplimiento).replace(".", ",")} %`, { size: 11, fill: PAL.ink, anchor: "middle" });
+      if (r.spCompletados === 0) {
+        b += txt(cx, y(0) + 34, "en curso", { size: 11, fill: PAL.amber, anchor: "middle" });
+      } else {
+        b += txt(cx, y(0) + 34, `ratio ${String(r.ratioCumplimiento).replace(".", ",")} %`, { size: 11, fill: PAL.ink, anchor: "middle" });
+      }
     }
   });
   // leyenda
   const ly = H - 16;
-  b += rect(m.l, ly - 11, 14, 14, PAL.blue) + txt(m.l + 20, ly, "Comprometidos (To Do)", { size: 11 });
+  b += rect(m.l, ly - 11, 14, 14, PAL.blue) + txt(m.l + 20, ly, "Comprometidos (planificados)", { size: 11 });
   b += rect(m.l + 170, ly - 11, 14, 14, PAL.green) + txt(m.l + 190, ly, "Completados (Done)", { size: 11 });
   return svg(W, H, b);
 }
