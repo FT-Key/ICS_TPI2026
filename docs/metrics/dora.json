@@ -1,21 +1,21 @@
 ﻿{
-    "generadoEn":  "2026-12-10T20:19:11Z",
+    "generadoEn":  "2026-12-11T18:40:48Z",
     "repositorio":  "FT-Key/ICS_TPI2026",
     "deploymentFrequency":  {
                                 "exitosos":  4,
                                 "total":  5,
                                 "primerDeploy":  "2026-10-20",
                                 "ultimoDeploy":  "2026-11-20",
-                                "ventanaObservacionDias":  51,
-                                "porSemana":  0.55,
+                                "ventanaObservacionDias":  51.9,
+                                "porSemana":  0.54,
                                 "porSemanaVentanaActiva":  0.9,
-                                "categoria":  "Medium (1/mes a 1/semana)"
+                                "categoria":  "High (1/semana a 1/mes)"
                             },
     "changeLeadTime":  {
                            "muestra":  4,
                            "medianaHs":  1.45,
                            "mediaHs":  7.0249999999999995,
-                           "categoria":  "High (1 h a 1 dia)",
+                           "categoria":  "Elite/High (\u003c 1 dia; la guia no cubre el intervalo 1 h - 1 dia)",
                            "detalle":  [
                                            {
                                                "Pr":  11,

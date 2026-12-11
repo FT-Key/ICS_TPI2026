@@ -18,6 +18,12 @@ coveragereport/
 newman/
 tests/e2e/results/
 
+# Datos de cobertura compuesta del TP5 (reproducibles, se versionan)
+!docs/metrics/coverage/
+!docs/metrics/coverage/**
+!docs/metrics/coverage.json
+!scripts/metrics/coverage.mjs
+
 # IDE
 .vs/
 .idea/

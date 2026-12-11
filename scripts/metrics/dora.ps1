@@ -74,19 +74,20 @@ function Format-Hours {
     return ('{0:N0} min' -f ($Hours * 60))
 }
 
-# Categorizacion Accelerate / DORA.
+# Categorizacion segun la tabla de la guia TP5 (Acelerate/DORA).
 function Get-DfCategory([double]$Value) {
     if ($Value -ge 7) { return 'Elite (varios por dia)' }
-    if ($Value -ge 1) { return 'High (1/semana a 1/dia)' }
-    if ($Value -ge 0.25) { return 'Medium (1/mes a 1/semana)' }
+    if ($Value -ge 0.25) { return 'High (1/semana a 1/mes)' }
+    if ($Value -ge 0.058) { return 'Medium (1/mes a 1/trimestre)' }
     return 'Low (< 1/mes)'
 }
 
 function Get-CltCategory($Hours) {
     if ($null -eq $Hours) { return 'n/d' }
     if ($Hours -lt 1) { return 'Elite (< 1 h)' }
-    if ($Hours -lt 24) { return 'High (1 h a 1 dia)' }
-    if ($Hours -lt 720) { return 'Medium (1 dia a 1 mes)' }
+    if ($Hours -lt 24) { return 'Elite/High (< 1 dia; la guia no cubre el intervalo 1 h - 1 dia)' }
+    if ($Hours -lt 168) { return 'High (1 dia a 1 semana)' }
+    if ($Hours -lt 720) { return 'Medium (1 semana a 1 mes)' }
     return 'Low (> 1 mes)'
 }
 
