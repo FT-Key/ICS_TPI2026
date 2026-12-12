@@ -255,6 +255,21 @@ $qualityBlock = [pscustomobject]@{
     superaUmbral40 = @($qualityValues | Where-Object { $_ -gt 40 }).Count
 }
 
+# Subconjunto que efectivamente uso las columnas de calidad: varias tarjetas
+# pasan de la lista de sprint a Done sin recorrer "In Code Review" / "In QA",
+# y esas filas con 0 h arrastran la mediana del tablero a practicamente 0.
+$conRevision = @($conDone | Where-Object { [double]$_.calidadHoras -gt 0 })
+$revisionHoursValues = @($conRevision | ForEach-Object { [double]$_.calidadHoras })
+$revisionRatioValues = @($conRevision | Where-Object { $null -ne $_.ratioCalidad } | ForEach-Object { [double]$_.ratioCalidad })
+
+$reviewBlock = [pscustomobject]@{
+    muestra      = $conRevision.Count
+    mediaHoras   = Get-Mean $revisionHoursValues
+    medianaHoras = Get-Median $revisionHoursValues
+    ratioMedio   = Get-Mean $revisionRatioValues
+    ratioMediana = Get-Median $revisionRatioValues
+}
+
 $result = [pscustomobject]@{
     generadoEn                  = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
     tablero                     = $BoardId
@@ -264,6 +279,7 @@ $result = [pscustomobject]@{
     velocity                    = $sprintBlocks
     leadTime                    = $leadBlock
     calidad                     = $qualityBlock
+    calidadConRevision          = $reviewBlock
     tarjetas                    = $rows
 }
 
@@ -286,6 +302,8 @@ Write-Host ''
 Write-Host '=== Tiempo en Review + QA ===' -ForegroundColor Green
 Write-Host ("N={0} | media {1:N1} h | mediana {2:N1} h | ratio medio {3:N1}% | tarjetas > 40%: {4}" -f `
         $qualityBlock.muestra, $qualityBlock.mediaHoras, $qualityBlock.medianaHoras, $qualityBlock.ratioMedio, $qualityBlock.superaUmbral40)
+Write-Host ("  Solo tarjetas que pasaron por Review/QA: N={0} | media {1:N1} h | mediana {2:N2} h | ratio medio {3:N1}% | ratio mediana {4:N1}%" -f `
+        $reviewBlock.muestra, $reviewBlock.mediaHoras, $reviewBlock.medianaHoras, $reviewBlock.ratioMedio, $reviewBlock.ratioMediana)
 
 Write-Host ''
 Write-Host ("Tarjetas sin accion createCard (fecha derivada del id): {0}" -f $sinCreateCard) -ForegroundColor DarkGray

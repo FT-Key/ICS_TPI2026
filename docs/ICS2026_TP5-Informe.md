@@ -6,14 +6,14 @@
 - **Repositorio:** https://github.com/FT-Key/ICS_TPI2026
 - **Tablero Trello:** https://trello.com/b/0abRcoI7
 - **Dashboard SonarQube Cloud:** https://sonarqube.us/dashboard?id=FT-Key_ICS_TPI2026
-- **Fecha del corte de datos:** 11 de diciembre de 2026
-- **Rama de este documento:** `feature/tp5-eje1-sonar` (PR #50)
+- **Fecha del corte de datos:** 12 de diciembre de 2026
+- **Rama de este documento:** `development` (PR #50 mergeado el 11/12/2026)
 
 **Integrantes**
 
 | # | Integrante |
 |---|---|
-| 1 | Camila (Cami) |
+| 1 | Camila Suarez |
 | 2 | Franco Toledo |
 | 3 | Juan Robles Reinoso |
 | 4 | Julián Augusto Molicia |
@@ -24,7 +24,7 @@
 
 ## Resumen ejecutivo
 
-El sistema se midió en tres dimensiones con datos reproducibles: **producto** (SonarQube Cloud + Roslyn + Coverlet), **proceso** (historial del tablero Trello) y **entrega** (GitHub Actions). El backend .NET está **sano** en mantenibilidad (rating **A**, duplicación **0 %**, **0 bugs** en C#), con la complejidad concentrada en dos hotspots (`Seedwork` y `Program.Main`). La **cobertura compuesta** de las pruebas alcanza **71,9 %** (líneas 75,7 %, condiciones 57,6 %) y el servicio crítico de órdenes queda cubierto al **97,9 %**. En proceso, los Sprints 1 y 2 cerraron al **100 %** y el Sprint 3 al **95,2 %**; el Sprint 4 (TP5, **29 SP**) está en curso. El Lead Time del tablero es de **4,8 días** (mediana). En entrega, el pipeline es **elite en recuperación** (MTTR 29 min en producción, 16 min en PRs) y **high en frecuencia** (0,54 despliegues/semana), con Deployment Frequency, Change Lead Time de 1,45 h y un **20 % de despliegues fallidos**. El informe cierra con un plan PDCA sobre los tres componentes más complejos.
+El sistema se midió en tres dimensiones con datos reproducibles: **producto** (SonarQube Cloud + Roslyn + Coverlet), **proceso** (historial del tablero Trello) y **entrega** (GitHub Actions). El backend .NET está **sano** en mantenibilidad (rating **A**, duplicación **0 %**, sin bugs ni code smells graves en C#), con la complejidad concentrada en dos hotspots (`Seedwork` y `Program.Main`). La **cobertura compuesta** de las pruebas alcanza **71,9 %** (líneas 75,7 %, condiciones 57,6 %) y el servicio crítico de órdenes queda cubierto al **97,9 %**. En proceso, los cuatro sprints cerraron con **100 %, 100 %, 95,2 % y 100 %** de cumplimiento (24, 17, 40 y 29 SP); el Lead Time del tablero es de **2,8 días** (mediana). En entrega, el pipeline es **elite en recuperación** (MTTR 29 min en producción, 16 min en PRs) y **high en frecuencia** (**0,54 despliegues/semana**), con un Change Lead Time de **1,45 h** (elite/high) y un **20 % de despliegues fallidos**. El informe cierra con un plan PDCA sobre los tres componentes más complejos.
 
 ---
 
@@ -62,9 +62,9 @@ Este trabajo no agrega funcionalidad de negocio: **mide** lo construido en los T
 
 ### 1.2 Alcance y limitaciones declaradas
 
-- El análisis de producto se acota al **backend .NET** (`ICS_TPI2026_backend`). El frontend React, los workflows y el `Dockerfile` aparecen en el proyecto de Sonar porque el análisis recorre todo el repositorio; se separan explícitamente en la sección 7.
+- El análisis de producto se acota al **backend .NET** (`ICS_TPI2026_backend`): el dashboard mide la solución y su `Dockerfile`. El frontend React, los workflows y los scripts quedaron relevados en el primer análisis del repositorio completo y se documentan como contexto histórico en la sección 6.6; no forman parte de las métricas de producto de este informe.
 - La muestra DORA es **pequeña** (5 ejecuciones de despliegue). Toda métrica DORA informa su **N**; las medidas de tendencia usan **mediana**, robusta a valores atípicos.
-- Los cuatro sprints (TP2–TP5) están estimados con **Scrum Poker**. La estimación se toma del `pluginData` de Trello (`estimation`) y, si falta, de la etiqueta `SP N`. El Sprint 4 (TP5) está **en curso** al cierre (29 SP comprometidos, 0 completados): su ratio de 0 % se lee como avance, no como desempeño final (sección 4.1).
+- Los cuatro sprints (TP2–TP5) están estimados con **Scrum Poker**. La estimación se toma del `pluginData` de Trello (`estimation`) y, si falta, de la etiqueta `SP N`. El Sprint 4 (TP5) cerró al **100 %** (29/29 SP) con las 9 tarjetas en `Done` (sección 4.1).
 
 ---
 
@@ -101,43 +101,47 @@ Se aplica **Goal–Question–Metric** (Basili & Rombach): ninguna métrica se r
 
 ![Dashboard de SonarQube Cloud: PR #50 con Quality Gate Passed](img/tp5/sonar-pr50.png)
 
-El `begin`/`build`/`end` del scanner se ejecuta desde `ICS_TPI2026_backend`, la carpeta que contiene la solución: así el scanner for .NET asocia cada proyecto al análisis (sin esa condición falla con *"None of the analyzed projects have a valid ProjectGuid"*). Como el PR #50 solo agrega configuración de CI y documentación, Sonar informa **0 líneas nuevas**; las medidas de cobertura (**70,9 %**) y los ratings corresponden al código de backend analizado en la corrida.
+El `begin`/`build`/`end` del scanner se ejecuta desde `ICS_TPI2026_backend`, la carpeta que contiene la solución: así el scanner for .NET asocia cada proyecto al análisis (sin esa condición falla con *"None of the analyzed projects have a valid ProjectGuid"*).
 
-Los valores de este informe corresponden al análisis estático del proyecto al 11/12/2026, con el job `sonar-analysis` en verde sobre el PR #50 (Quality Gate OK). La diferencia entre medir todo el repositorio y medir solo el backend se analiza como discrepancia metodológica en la sección 6.6.
+> **Cómo leer esta captura.** Es el **PR Summary** del PR #50 y dice explícitamente **0 líneas nuevas de código**, porque el PR solo agrega configuración de CI y documentación. En un análisis de *pull request*, Sonar evalúa el **código nuevo**: los "0 issues" del panel significan *"este PR no introduce issues"*, **no** que el backend esté limpio. La captura se incluye como evidencia de que el job publica el análisis y el Quality Gate pasa.
+
+Los valores de las secciones 3.2 a 3.5 corresponden al **análisis de la rama `development` al 11/12/2026** (commit `5ac894a`, posterior al merge del PR #50), que es el último análisis completo disponible y el que alimenta el dashboard público. Ese análisis está **acotado al backend .NET** (el alcance del Eje 1). La comparación con el análisis inicial de todo el repositorio —que medía además frontend, workflows y scripts— se documenta en la sección 6.6.
 
 ### 3.2 Panorama del proyecto
 
 | Métrica | Valor |
 |---|---|
-| Líneas de código (ncloc) | **5.250** |
-| Archivos | 102 |
-| Funciones | 325 |
-| Complejidad ciclomática total | 694 |
-| Complejidad cognitiva total | 457 |
-| Deuda técnica (SQALE) | **42 min** |
+| Líneas de código (ncloc) | **1.612** |
+| Archivos | 40 |
+| Funciones | 137 |
+| Complejidad ciclomática total | 268 |
+| Complejidad cognitiva total | 168 |
+| Deuda técnica (SQALE) | **25 min** |
 | Ratio de deuda | 0,0 % |
 | Duplicación de líneas | **0,0 %** (0 líneas, 0 bloques) |
 | Mantenibilidad (rating) | **A** (1,0) |
-| Confiabilidad (rating) | C (3,0) |
-| Seguridad (rating) | E (5,0) |
-| Issues abiertos | **23** (1 es falso positivo verificado, sección 3.4) |
+| Confiabilidad (rating) | **A** (1,0) — 0 bugs |
+| Seguridad (rating) | E (5,0) — 2 vulnerabilidades (1 es falso positivo, sección 3.4) |
+| Issues abiertos | **18** |
 
-Reparto por subsistema (ncloc y complejidad):
+Reparto por proyecto (ncloc y complejidad):
 
-| Subsistema | ncloc | Complejidad CC | Complejidad cognitiva |
+| Proyecto | ncloc | Complejidad CC | Complejidad cognitiva |
 |---|---|---|---|
-| Backend `ICS_TPI2026_backend` | **1.955** | 274 | 168 |
-| ↳ `Dsw2025Tpi.Application` | 534 | 108 | 67 |
+| `Dsw2025Tpi.Api` | **617** | 54 | 60 |
+| `Dsw2025Tpi.Application` | 534 | 108 | 67 |
 | ↳ `.../Application/Services` | 293 | 68 | 45 |
-| ↳ `Dsw2025Tpi.Domain` | 186 | 65 | 4 |
-| Frontend `ICS_TPI2026_frontend` | 2.387 | 295 | 117 |
-| `runner.ps1` (script del runner) | 410 | 103 | 153 |
+| `Dsw2025Tpi.Data` | 259 | 41 | 37 |
+| `Dsw2025Tpi.Domain` | 186 | 65 | 4 |
+| `Dockerfile` | 16 | — | 0 |
 
-El backend concentra el **37 %** del código y el **39 %** de la complejidad ciclomática. Llama la atención que `runner.ps1` (410 líneas) tenga una complejidad cognitiva de 153, superior a la de todo el backend: es un script de infraestructura fuera del alcance del producto, pero se menciona porque distorsiona las métricas globales del repositorio.
+La complejidad se concentra en `Application/Services` (68 de CC, el 25 % del total) y en `Program.cs` del proyecto `Api` (CC 17, cognitiva 23 y 225 ncloc: el archivo individual más grande). Los proyectos de test quedan fuera del conteo de `ncloc` (Sonar los trata como código de prueba).
+
+> **Sobre el alcance.** Hasta el 10/12/2026 el proyecto de Sonar analizaba todo el repositorio (backend, frontend, workflows y scripts) y reportaba 5.250 ncloc, 694 de CC y 23 issues. Desde el arreglo del pipeline el scanner deriva las fuentes de la solución .NET, por lo que el dashboard mide **solo el backend**: 1.612 ncloc y 18 issues. Los dos conjuntos no son comparables; el informe usa el actual y documenta el anterior en la sección 6.6.
 
 ### 3.3 Complejidad ciclomática y cognitiva — Top 5
 
-SonarQube expone complejidad **por archivo**, no por método. Para cumplir el pedido de "los 5 métodos más complejos" se construyó un medidor Roslyn (`tools/CodeMetrics`) que calcula ambos valores por método sobre el código de producción (excluye tests por defecto): 64 archivos, **80 métodos de producción**, CC total 274, cognitiva total 174.
+SonarQube expone complejidad **por archivo**, no por método. Para cumplir el pedido de "los 5 métodos más complejos" se construyó un medidor Roslyn (`tools/CodeMetrics`) que calcula ambos valores por método sobre el código de producción (excluye tests por defecto): 64 archivos, **80 métodos de producción**, CC total 274, cognitiva total 174. Son cifras consistentes con las del dashboard para el mismo backend (268 de CC y 168 de cognitiva): la diferencia son los tipos generados y los archivos que Sonar excluye por configuración.
 
 ![Top 5 por complejidad (ciclomática vs. cognitiva)](img/tp5/complexity.png)
 
@@ -157,26 +161,28 @@ SonarQube expone complejidad **por archivo**, no por método. Para cumplir el pe
 
 ### 3.4 Deuda técnica y code smells
 
-La deuda SQALE total es **42 minutos** y el **ratio de deuda 0,0 %**. Los 23 issues abiertos se clasifican así (desglose exacto por severidad y tipo):
+La deuda SQALE total es **25 minutos** y el **ratio de deuda 0,0 %**. Los 18 issues abiertos del backend se clasifican así (desglose exacto por severidad y tipo):
 
 | Severidad | Total | Vulnerabilidades | Code smells | Bugs |
 |---|---|---|---|---|
-| BLOCKER | 5 | 5 | 0 | 0 |
-| MAJOR | 17 | 6 | 9 | 2 |
+| BLOCKER | 1 | 1 | 0 | 0 |
+| MAJOR | 5 | 0 | 5 | 0 |
 | MINOR | 1 | 1 | 0 | 0 |
-| **Total** | **23** | **12** | **9** | **2** |
+| INFO | 11 | 0 | 11 | 0 |
+| **Total** | **18** | **2** | **16** | **0** |
 
-**Recorte al backend .NET (lo que evalúa el Eje 1):** de los 23 issues, **7 están en el backend**, y **ninguno es un bug**:
+**Detalle de los 18 hallazgos:**
 
 | Regla | Tipo | Severidad | Archivo:línea | Descripción |
 |---|---|---|---|---|
 | `csharpsquid:S6966` | Code smell | MAJOR | `Program.cs:166,167,174,175,274` (×5) | "Await `MigrateAsync` / `EnsureCreatedAsync` / `RunAsync` en lugar de la versión síncrona" |
 | `csharpsquid:S6781` | Vulnerabilidad | BLOCKER | `JwtTokenService.cs:29` | "Clave secreta JWT expuesta" — **falso positivo verificado (ver abajo)** |
 | `docker:S6471` | Vulnerabilidad | MINOR | `Dockerfile:15` | La imagen corre como `root` por defecto |
+| `external_roslyn:CA1512`, `CA2208` (×2), `CA1860`, `CA1861`, `CA1862` (×3), `CA1869` (×2) | Code smell | INFO | `OrderItem.cs`, `DbContextExtensions.cs`, `OrdersManagementServices.cs:63`, `ProducstManagementServices.cs:113-115` | Sugerencias del analizador Roslyn (`ThrowIf*`, nombre de parámetro en excepciones, `Any()` en lugar de `Count()`, `StringComparison`); una está en un test (`OrderBolaTests.cs:46`) |
 
 > **Verificación del hallazgo S6781 (falso positivo).** La regla marca `JwtTokenService.cs:29` (`new SymmetricSecurityKey(...)`) como si la clave JWT estuviera *hardcodeada*. La inspección del código muestra lo contrario: el servicio lee la clave de la configuración (`jwtConfig["Key"]`, línea 26) y lanza excepción si falta, y el `appsettings.json` versionado **no define `Jwt:Key`** (se extrajo en la tarjeta AT-02, "Extraer secrets de appsettings.json"). Las únicas apariciones de `Jwt:Key` están en carpetas `bin/` locales que **no se versionan** (artefactos de build obsoletos). El analizador no puede seguir el flujo de datos a través de `IConfiguration` y asume un literal. **Conclusión: el hallazgo se descarta como falso positivo y no se cuenta como deuda del backend.**
 
-Lectura: la deuda del backend es **baja**. Está limpio de bugs y de code smells graves; lo único accionable son los 5 code smells `S6966` (llamadas síncronas a métodos que tienen variante `async`) y el `Dockerfile` que corre como root. Los 16 issues restantes viven en la capa de entrega (`.github/workflows`: 10; `frontend`: 5; `scripts`: 1) y explican el rating de seguridad **E** del proyecto global, no la calidad del código .NET.
+Lectura: la deuda del backend es **baja**. No hay **ningún bug**, y de los 16 code smells, 11 son sugerencias `INFO` de analizadores Roslyn (estilo y rendimiento menor) y solo **5 son MAJOR**: los `S6966` de arranque síncrono en `Program.cs`. El único hallazgo de seguridad real es el `Dockerfile` que corre como root; el otro (`S6781`) es el falso positivo documentado. El rating de seguridad **E** se explica por esas dos vulnerabilidades, no por la calidad del código C#.
 
 ### 3.5 Duplicación de código
 
@@ -207,7 +213,9 @@ Desglose por ensamblado:
 | `Dsw2025Tpi.Api` | 249 / 358 | 69,6 % | 33 / 62 | 53,2 % | **67,1 %** |
 | `Dsw2025Tpi.Data` (sin migraciones) | 109 / 162 | 67,3 % | 5 / 36 | 13,9 % | **57,6 %** |
 
-**Contraste con el dashboard.** La corrida del pipeline publicó en SonarQube Cloud el análisis del PR #50 con **Quality Gate OK**. Sobre ese análisis —acotado al **backend .NET**, que es el alcance del Eje 1— el servidor reporta cobertura **70,9 %** (líneas **78,3 %**, condiciones **45,0 %**), **0 bugs**, **0 vulnerabilidades**, **0 code smells** y duplicación **0 %**. Son coherentes con el cálculo local (71,9 %): la diferencia proviene de las **exclusiones de cobertura** que aplica Sonar (`Program.cs`, migraciones y proyectos de test), que quedan fuera del denominador. El inventario de 23 hallazgos de la sección 3.2 corresponde al proyecto completo (frontend y workflows incluidos); la comparación entre ambos alcances se detalla en la sección 6.6.
+**Contraste con el dashboard (con la fuente explícita).** El análisis de la rama `development` reporta en Sonar **cobertura 70,9 %**, con **78,3 % de líneas** (271/346) y **45,0 % de condiciones** (45/100); esos dos últimos valores no figuran en la captura del PR sino en el panel del proyecto y en `GET /api/measures/component?component=FT-Key_ICS_TPI2026&branch=development` (`line_coverage`, `branch_coverage`, `lines_to_cover`, `conditions_to_cover`), por eso se citan con su fuente.
+
+Las dos mediciones **no son comparables**: Sonar cuenta **346 líneas y 100 condiciones** cubribles, mientras el cálculo local usa **900 y 236**. La brecha viene del alcance configurado en `sonar.coverage.exclusions` (excluye `Program.cs`, las migraciones y los proyectos de test) y de cómo cada herramienta decide qué línea es cubrible. Por eso el informe **no usa el dashboard para validar la cobertura local**: la métrica oficial es la local (sección 3.6), reproducible con `scripts/metrics/coverage.mjs`, y el dashboard se cita como evidencia de que la instrumentación funciona y el Quality Gate pasa.
 
 Lectura de los números:
 
@@ -219,7 +227,7 @@ Lectura de los números:
 
 ## 4. Eje 2 — Calidad de proceso
 
-Metodología: se extrajo el historial de **acciones** de cada una de las **144 tarjetas** del tablero vía API de Trello, incluyendo las transiciones entre listas (`listBefore` → `listAfter`) con su marca de tiempo. Los sprints se derivaron de las etiquetas de TP (`TP 2`→Sprint 1, `TP3`→Sprint 2, `TP4`→Sprint 3, `TP5`→Sprint 4). Como el tablero se creó copiando una plantilla, **22 tarjetas no tienen acción `createCard`**; en esos casos la fecha de creación se derivó del `ObjectId` de Trello (primeros 4 bytes = segundos Unix), técnica documentada en `scripts/metrics/trello.ps1`. Datos crudos: `docs/metrics/trello.json`.
+Metodología: se extrajo el historial de **acciones** de cada una de las **153 tarjetas** del tablero vía API de Trello, incluyendo las transiciones entre listas (`listBefore` → `listAfter`) con su marca de tiempo. Los sprints se derivaron de las etiquetas de TP (`TP 2`→Sprint 1, `TP3`→Sprint 2, `TP4`→Sprint 3, `TP5`→Sprint 4). Como el tablero se creó copiando una plantilla, **22 tarjetas no tienen acción `createCard`**; en esos casos la fecha de creación se derivó del `ObjectId` de Trello (primeros 4 bytes = segundos Unix), técnica documentada en `scripts/metrics/trello.ps1`. Datos crudos: `docs/metrics/trello.json`.
 
 > **Nota de integridad del tablero.** El tablero es copia de una plantilla y contiene **tarjetas duplicadas** (mismo título en dos o más listas). La métrica se calcula sobre la copia que está etiquetada con su TP; las copias sin etiqueta quedan fuera. Se verificó el conjunto del Sprint 1: son **9 tarjetas** con etiqueta `TP 2` (AT-01, AT-02, AT-03, AT-05, AT-06, AT-07, AT-08, AT-09, AT-10); AT-04 ("Suite de pruebas xUnit") pertenece al TP4 y no lleva `TP 2`, por lo que no integra el Sprint 1.
 
@@ -234,41 +242,41 @@ Los Story Points provienen de la estimación **Scrum Poker** registrada en Trell
 | Sprint 1 | TP2 | 9 | **24** | **24** | **100 %** |
 | Sprint 2 | TP3 | 6 | **17** | **17** | **100 %** |
 | Sprint 3 | TP4 | 14 | **42** | **40** | **95,2 %** |
-| Sprint 4 | TP5 | 9 | **29** | **0** | en curso |
+| Sprint 4 | TP5 | 9 | **29** | **29** | **100 %** |
 
 - **Sprints 1 y 2 (TP2 y TP3):** **24/24** y **17/17** SP completados (**100 %**). Todo el alcance planificado de ambos incrementos quedó en `Done`.
 - **Sprint 3 (TP4):** **40 de 42 SP** completados (**95,2 %**). La única tarjeta pendiente es `[TP4-12] Runner self-hosted` (2 SP), que quedó en `Blocked`.
-- **Sprint 4 (TP5):** **29 SP** comprometidos en 9 tarjetas, **0 completados** al cierre: es el sprint **en curso** y materializa el trabajo de este informe.
-- **Previsibilidad (GQM M1, variación < 15 %):** con tres sprints cerrados la Velocity histórica es **24 → 17 → 40 SP**. La variación entre sprints consecutivos **supera el 15 %** (el alcance crece con cada TP), señal de que el equipo planifica por *alcance de entrega* y todavía no por capacidad estabilizada. Es una conclusión medible, no una limitación de datos.
+- **Sprint 4 (TP5):** **29/29 SP** completados (**100 %**), con las 9 tarjetas en `Done`: es el sprint que materializa este informe.
+- **Previsibilidad (GQM M1, variación < 15 %):** la Velocity histórica es **24 → 17 → 40 → 29 SP**. La variación entre sprints consecutivos **supera el 15 %**: el equipo planifica por *alcance de entrega* (cada TP es un incremento distinto) y todavía no por capacidad estabilizada. Es una conclusión medible, no una limitación de datos.
 
 ### 4.2 Lead Time del tablero
 
-Se midió **desde la creación de la tarjeta hasta su primera entrada a `Done`** sobre las tarjetas del equipo con Done calculable (**N = 26**):
+Se midió **desde la creación de la tarjeta hasta su primera entrada a `Done`** sobre las tarjetas del equipo con Done calculable (**N = 35**):
 
 ![Lead Time por tarjeta](img/tp5/leadtime.png)
 
 | Estimador | Horas | Días |
 |---|---|---|
-| Media | 131,1 h | **5,46 d** |
-| **Mediana** | **115,3 h** | **4,80 d** |
+| Media | 105,3 h | **4,39 d** |
+| **Mediana** | **67,3 h** | **2,80 d** |
 
-La media (5,46 d) supera a la mediana (4,80 d), señal de una **cola derecha**: pocas tarjetas arrastradas elevan el promedio. La mediana es el indicador de latencia organizacional representativo.
+La media (4,39 d) supera a la mediana (2,80 d), señal de una **cola derecha**: pocas tarjetas arrastradas elevan el promedio. La mediana es el indicador de latencia organizacional representativo.
 
 ### 4.3 Tiempo en columnas de calidad (Review & QA)
 
-Tiempo de permanencia acumulado en `In Code Review` + `In QA` y su ratio sobre el cycle time (creación → Done), sobre **N = 26**:
+Tiempo de permanencia acumulado en `In Code Review` + `In QA` y su ratio sobre el cycle time (creación → Done), sobre **N = 35**:
 
 ![Permanencia en Review y QA](img/tp5/review-qa.png)
 
 | Estimador | Valor |
 |---|---|
-| Horas totales en Review+QA — media | 25,3 h |
-| Horas totales en Review+QA — **mediana** | **0,7 h** |
-| Ratio sobre cycle time — media | **15,6 %** |
-| Ratio sobre cycle time — mediana | 1,6 % |
-| Tarjetas que superan el umbral 40 % | **3 de 26** |
+| Horas totales en Review+QA — media | 18,8 h |
+| Horas totales en Review+QA — **mediana** | **0,0 h** |
+| Ratio sobre cycle time — media | **11,6 %** |
+| Ratio sobre cycle time — mediana | 0,1 % |
+| Tarjetas que superan el umbral 40 % | **3 de 35** |
 
-**Lectura.** El ratio medio (**15,6 %**) está por debajo del umbral del 40 %: en promedio, la verificación no es el cuello de botella. La enorme brecha entre media (25,3 h) y mediana (0,7 h) indica que **la mayoría de las tarjetas pasan por revisión en minutos**, pero **unas pocas concentran esperas largas**:
+**Lectura.** El ratio medio (**11,6 %**) está muy por debajo del umbral del 40 %: en promedio, la verificación no es el cuello de botella. La brecha entre media (18,8 h) y mediana (≈0 h) tiene una explicación concreta: **una parte de las tarjetas pasa de la lista del sprint directamente a `Done` sin recorrer las columnas de revisión**, y esas filas con 0 h arrastran la mediana. Si se consideran solo las **23 tarjetas que sí pasaron por `In Code Review` o `In QA`**, la mediana es **1,1 h** y el ratio medio **17,6 %** (`calidadConRevision` en `docs/metrics/trello.json`). En ambos cortes, unas pocas tarjetas concentran esperas largas:
 
 | Tarjeta | Sprint | Lead Time | Review+QA | Ratio |
 |---|---|---|---|---|
@@ -283,15 +291,11 @@ Las tres primeras son **cuellos de botella puntuales**: la de AT-07 estuvo prác
 
 ### 4.4 Evidencias del tablero (Sprint 4)
 
-Captura del tablero con la lista **Sprint 4** y las tarjetas del TP5 cargadas:
+El Sprint 4 se compone de 9 tarjetas `[TP5-01]` … `[TP5-09]` (29 SP) que cubren los tres ejes, el informe y el plan PDCA. Al cierre del TP5 las 9 tarjetas quedaron en **`Done`**, por eso la evidencia es la columna `Done` completa: **37 tarjetas** (TP2–TP5), todas con sus *checklists* terminados.
 
-![Lista Sprint 4 con las tarjetas del TP5](img/tp5/board-sprint4.png)
+![Columna Done con las tarjetas de TP2 a TP5](img/tp5/board-done.png)
 
-El Sprint 4 se compone de 9 tarjetas `[TP5-01]` … `[TP5-09]` (29 SP) que cubren los tres ejes, el informe y el plan PDCA. Los gráficos de velocidad, Lead Time y permanencia en Review/QA de las secciones 4.1–4.3 son las capturas de las métricas del tablero.
-
-Estado del tablero al cierre: la columna **Done** reúne las **28 tarjetas** de los TP2–TP4, todas con sus *checklists* completos. Cada captura de evidencia (complejidad, velocity, Lead Time, Review/QA, DORA y este informe) quedó además **adjunta a la tarjeta TP5 correspondiente** del tablero.
-
-![Columna Done con las tarjetas completadas](img/tp5/board-done.png)
+Los gráficos de velocidad, Lead Time y permanencia en Review/QA de las secciones 4.1–4.3 son las capturas de las métricas del tablero. Cada evidencia (complejidad, velocity, Lead Time, Review/QA, DORA y este informe) quedó además **adjunta a la tarjeta TP5 correspondiente** del tablero.
 
 ---
 
@@ -319,7 +323,7 @@ Cálculo reproducible con `scripts/metrics/dora.ps1` (consume `gh api` sobre el 
 
 ### 5.2 Interpretación
 
-El pipeline es **elite en recuperación** (MTTR < 1 h tanto en producción como en PRs): cuando se rompe, se corrige en la misma sesión de trabajo, en gran medida porque el Quality Gate del TP4 bloquea el merge y el runner self-hosted devuelve feedback en minutos. La **frecuencia** es razonable (High, 0,54/semana): el equipo despliega en ráfagas alrededor de los hitos de cada TP. El **Change Lead Time** es muy bueno (1,45 h): una vez que el PR está abierto, llega a producción rápido; la latencia real está en el **Lead Time del tablero** (4,8 días, sección 4.2), es decir, en la **gestión** y no en la **entrega técnica**. Esa es exactamente la discrepancia que la cátedra pide detectar entre los dos "Lead Times".
+El pipeline es **elite en recuperación** (MTTR < 1 h tanto en producción como en PRs): cuando se rompe, se corrige en la misma sesión de trabajo, en gran medida porque el Quality Gate del TP4 bloquea el merge y el runner self-hosted devuelve feedback en minutos. La **frecuencia** es razonable (High, 0,54/semana): el equipo despliega en ráfagas alrededor de los hitos de cada TP. El **Change Lead Time** es muy bueno (1,45 h): una vez que el PR está abierto, llega a producción rápido; la latencia real está en el **Lead Time del tablero** (2,8 días, sección 4.2), es decir, en la **gestión** y no en la **entrega técnica**. Esa es exactamente la discrepancia que la cátedra pide detectar entre los dos "Lead Times".
 
 ---
 
@@ -356,20 +360,24 @@ Coverlet reporta **cobertura de líneas**; Sonar reporta una métrica **compuest
 
 ### 6.4 Deuda técnica: metáfora de Cunningham vs. modelo SQALE
 
-La deuda de **42 min** no son horas reales de trabajo: SQALE asigna tiempos fijos de remediación por regla (p. ej. minutos por naming, horas por método gigante) y calcula un *ratio* sobre el costo de reescritura. Es una **estimación paramétrica** estandarizada. Además, el conjunto de reglas aplicadas condiciona el valor; un ruleset más amplio reportaría más deuda.
+La deuda de **25 min** no son horas reales de trabajo: SQALE asigna tiempos fijos de remediación por regla (p. ej. minutos por naming, horas por método gigante) y calcula un *ratio* sobre el costo de reescritura. Es una **estimación paramétrica** estandarizada. Además, el conjunto de reglas aplicadas condiciona el valor; un ruleset más amplio reportaría más deuda.
 
 ### 6.5 Lead Time del tablero vs. Change Lead Time (DORA)
 
 | Concepto | Alcance | Valor medido |
 |---|---|---|
-| **Lead Time del tablero** | Creación en Backlog → Done en Trello (gestión) | **4,8 d** (mediana, N=26) |
+| **Lead Time del tablero** | Creación en Backlog → Done en Trello (gestión) | **2,8 d** (mediana, N=35) |
 | **Change Lead Time (DORA)** | Primer commit del PR → despliegue en hosting (entrega técnica) | **1,45 h** (mediana, N=4) |
 
-El primero mide la **eficiencia humana** (priorización, espera en Backlog); el segundo, la **velocidad del pipeline** una vez que el trabajo está en curso. La brecha (4,8 días vs. 1,45 horas) demuestra que el cuello de botella está **antes** del código, en la gestión, no en la entrega.
+El primero mide la **eficiencia humana** (priorización, espera en Backlog); el segundo, la **velocidad del pipeline** una vez que el trabajo está en curso. La brecha (2,8 días vs. 1,45 horas) demuestra que el cuello de botella está **antes** del código, en la gestión, no en la entrega.
 
-### 6.6 (Bonus) Análisis de todo el repositorio vs. análisis del backend
+### 6.6 (Bonus) Alcance del análisis: repositorio completo vs. backend
 
-El proyecto de Sonar recorre todo el repositorio (backend, frontend, workflows, Docker), mientras que el Eje 1 evalúa el **backend .NET**. Esto explica por qué el rating de seguridad global es **E** (12 vulnerabilidades, casi todas en workflows y JS) aunque el backend tenga **0 bugs** y una sola vulnerabilidad real (el `Dockerfile` como root). Un análisis acotado al backend, como el que configura `sonar-project.properties`, reporta la calidad del producto .NET sin contaminarla con la gobernanza del repositorio.
+El **primer análisis** (10/12/2026) recorrió todo el repositorio —backend, frontend, workflows y scripts— y reportó **5.250 ncloc**, **102 archivos** y **23 issues** (12 vulnerabilidades, 9 code smells y 2 bugs), con ratings de confiabilidad **C** y seguridad **E**. De esos 23, **7 estaban en el backend** y ninguno era un bug. Ese conjunto es el que sostiene los hallazgos de gobernanza de la sección 7.1 (workflows y frontend).
+
+Desde el arreglo del pipeline, el scanner for .NET deriva las fuentes de la solución y el **dashboard mide solo el backend**: **1.612 ncloc**, **40 archivos** y **18 issues**, con confiabilidad **A** y mantenibilidad **A**. El cambio es deliberado: el Eje 1 evalúa el **producto .NET**, no la gobernanza del repositorio, y así el Quality Gate no se contamina con hallazgos de `.github/workflows` o JavaScript.
+
+**Efecto sobre este informe.** Las métricas de producto (secciones 3.2 a 3.5) son las del análisis actual del backend; los hallazgos de workflows y frontend se conservan en la sección 7.1 identificados como parte del *snapshot* inicial del repositorio completo, porque siguen siendo deuda real del proyecto aunque ya no estén en el alcance del dashboard.
 
 ---
 
@@ -385,13 +393,15 @@ El proyecto de Sonar recorre todo el repositorio (backend, frontend, workflows, 
 | Backend · complejidad | `GetProducts` CC 14 / `GetAllOrders` CC 13 | Servicios de consulta | Testeabilidad | Medio: filtros y paginación entrelazados |
 | Backend · seguridad | `Dockerfile` corre como root | `Dockerfile:15` (S6471) | MINOR | Bajo: endurecer imagen (usuario no privilegiado) |
 | Backend · falso positivo | "Clave JWT expuesta" | `JwtTokenService.cs:29` (S6781) | — | **Descartado:** la clave sale de configuración, no del código (sección 3.4) |
-| Entrega · seguridad | 10 issues en workflows (`S6505`, `S7630`, `S7631`, `S7637`) | `.github/workflows` | Vulnerabilidades | Medio: acciones sin pin de SHA, `head_ref` en scripts |
-| Frontend | 2 bugs de promesas sin manejo + 3 code smells de accesibilidad | `Home.jsx`, `ListProductsPage.jsx`, `Modal.jsx` | MAJOR | Bajo/Medio: en alcance de otro eje |
+| Entrega · seguridad *(snapshot 10/12)* | 10 issues en workflows (`S6505`, `S7630`, `S7631`, `S7637`) | `.github/workflows` | Vulnerabilidades | Medio: acciones sin pin de SHA, `head_ref` en scripts |
+| Frontend *(snapshot 10/12)* | 2 bugs de promesas sin manejo + 3 code smells de accesibilidad | `Home.jsx`, `ListProductsPage.jsx`, `Modal.jsx` | MAJOR | Bajo/Medio: en alcance de otro eje |
+
+> Las dos últimas filas provienen del **análisis del repositorio completo del 10/12/2026** y ya no aparecen en el dashboard actual (que mide solo el backend). Se mantienen porque son deuda real del proyecto y explican el rating global de ese corte (sección 6.6).
 
 ### 7.2 Lectura integrada
 
 1. **El backend está sano en mantenibilidad** (rating A, duplicación 0 %, 0 bugs): la deuda de producto es baja y se concentra en **dos hotspots de complejidad** (`Seedwork`, `Program.Main`) y en **mejoras menores** (async en el arranque, endurecer el `Dockerfile`). El hallazgo de la clave JWT se investigó y resultó un **falso positivo**.
-2. **La deuda de la capa de entrega supera a la del producto:** 16 de 23 issues viven en workflows, frontend y scripts. El rating de seguridad **E** del proyecto global no refleja la calidad del código .NET, sino la **gobernanza del repositorio** (acciones sin SHA fijo, `npm` sin `--ignore-scripts`, expresiones `head_ref` en scripts).
+2. **La deuda de la capa de entrega sigue siendo la gobernanza pendiente:** en el snapshot del repositorio completo eran **16 de 23 issues** (workflows, frontend y scripts). Hoy el dashboard mide solo el backend y reporta **18 issues**, de los cuales **16 son code smells** y **2 vulnerabilidades**: el `Dockerfile` que corre como root (MINOR) y el `S6781` que resultó falso positivo. El rating de seguridad **E** (5,0) se explica por ese BLOCKER descartado, no por la calidad del código C#; corregido el falso positivo, el rating quedaría en **B** por la única vulnerabilidad real.
 3. **La latencia es de proceso, no técnica:** el análisis DORA/pruebas (sección 6.5) prueba que el pipeline entrega en horas; los días se pierden en el Backlog y en revisiones puntuales (AT-07, AT-01).
 
 ---
@@ -436,10 +446,10 @@ Como parte del ciclo *Check* del PDCA, se auditaron los hallazgos de mayor sever
 
 ## 9. Conclusiones
 
-1. **Producto — el backend está sano.** Mantenibilidad **A**, duplicación **0 %**, cero bugs en C#. La deuda real es baja y está localizada en **dos hotspots de complejidad** (`Seedwork`, `Program.Main`), una mejora de **async** en el arranque y el endurecimiento del `Dockerfile`. El rating de seguridad **E** del proyecto proviene de la capa de entrega (workflows/JS), no del código .NET; el único hallazgo BLOCKER del backend (S6781) resultó un **falso positivo**.
+1. **Producto — el backend está sano.** Mantenibilidad **A**, duplicación **0 %**, cero bugs en C#, deuda de **25 min**. La deuda real es baja y está localizada en **dos hotspots de complejidad** (`Seedwork`, `Program.Main`), una mejora de **async** en el arranque y el endurecimiento del `Dockerfile`. El rating de seguridad **E** (5,0) lo fija el único BLOCKER (`S6781`), que resultó un **falso positivo**: descontado, el rating sería **B** por la vulnerabilidad real del `Dockerfile`.
 2. **Cobertura — compuesta 71,9 %.** Líneas 75,7 %, condiciones 57,6 %; el servicio crítico de órdenes llega al 97,9 %. La diferencia entre líneas y compuesta es la ponderación de ramas que introduce Sonar.
 3. **Complejidad — importa medir dos veces.** El método con mayor CC (`Program.Main`, testeabilidad) no es el de mayor complejidad cognitiva (`Seedwork`, mantenibilidad). Cuatro métodos superan CC > 10; los tres componentes del PDCA los cubren.
-4. **Proceso — alta terminación, capacidad aún no estabilizada.** Sprints 1 y 2 cerraron al **100 %** y el Sprint 3 al **95,2 %** (40/42 SP); la Velocity histórica **24 → 17 → 40 SP** crece con el alcance de cada TP en lugar de estabilizarse, y el Sprint 4 tiene **29 SP en curso**. El Lead Time del tablero (**4,8 d** mediana) muestra que la latencia está en la **gestión**, no en el código.
+4. **Proceso — alta terminación, capacidad aún no estabilizada.** Sprints 1 y 2 cerraron al **100 %** (24/24 y 17/17 SP), el Sprint 3 al **95,2 %** (40/42 SP) y el Sprint 4 (TP5) al **100 %** (29/29 SP). La Velocity histórica **24 → 17 → 40 → 29** crece con el alcance de cada TP en lugar de estabilizarse. El Lead Time del tablero (**2,8 d** mediana, N=35) muestra que la latencia está en la **gestión**, no en el código.
 5. **Entrega — pipeline elite en recuperación, high en frecuencia.** MTTR **29 min** en producción y **16 min** en PRs (elite), Change Lead Time **1,45 h** (elite/high), Deployment Frequency **0,54/sem** (high) y **20 % de despliegues fallidos** (proxy CFR). El equipo corrige rápido y entrega rápido una vez que el PR existe; lo que falta es **desplegar con más continuidad** y **reducir la espera en el Backlog**.
 6. **Metodológicamente,** las discrepancias cátedra↔industria no son errores sino **definiciones distintas**: cobertura de líneas vs. compuesta, ciclomática vs. cognitiva, deuda metafórica vs. SQALE, Lead Time de tablero vs. de DORA. El valor del TP5 fue **nombrarlas y reconciliarlas** con evidencia.
 
@@ -484,7 +494,7 @@ Como parte del ciclo *Check* del PDCA, se auditaron los hallazgos de mayor sever
 ### 10.3 Fuentes de datos versionadas
 
 - `docs/metrics/dora.json` — DORA (Eje 3), generado 2026-12-11.
-- `docs/metrics/trello.json` — proceso (Eje 2), 144 tarjetas, 26 con Done calculable.
+- `docs/metrics/trello.json` — proceso (Eje 2), 153 tarjetas, 35 con Done calculable.
 - `docs/metrics/complexity.csv` — complejidad por método (Eje 1), 80 métodos de producción.
 - `docs/metrics/coverage.json` y `docs/metrics/coverage/*.cobertura.xml` — cobertura compuesta (unión unit + integración + regresión).
 - `sonar-project.properties`, `coverlet.runsettings` y el job `sonar-analysis` — instrumentación del Eje 1.
