@@ -87,16 +87,25 @@ function velocityChart() {
 // --- 2. Lead time por tarjeta ----------------------------------------------
 function leadTimeChart() {
   const done = trello.tarjetas.filter((t) => t.sprint && t.leadHoras != null).sort((a, b) => a.leadHoras - b.leadHoras);
-  const W = 820, H = 80 + done.length * 20, m = { t: 70, r: 150, b: 40, l: 250 };
+  const sc = trello.sinCierreEnBloque || {};
+  const W = 820, H = 110 + done.length * 20, m = { t: 100, r: 150, b: 40, l: 250 };
   const iw = W - m.l - m.r;
   const maxH = Math.max(...done.map((t) => t.leadHoras), 1);
   const y = (v) => m.l + (v / maxH) * iw;
   let b = txt(m.l, 30, "Lead Time por tarjeta (creación → Done) — horas", { size: 16, weight: "bold" });
   b += txt(m.l, 46, `N=${trello.leadTime.muestra} · mediana ${n(trello.leadTime.medianaHs)} h · media ${n(trello.leadTime.mediaHs)} h`, { size: 11, fill: PAL.sub });
+  // Leyenda de las dos lecturas: total del tablero y proceso sin el cierre en bloque.
+  b += line(m.l, 60, m.l + 26, 60, PAL.red, "4 3");
+  b += txt(m.l + 34, 64, `mediana total: ${n(trello.leadTime.medianaHs)} h (N=${trello.leadTime.muestra})`, { size: 10, fill: PAL.red });
+  b += line(m.l, 76, m.l + 26, 76, PAL.ink, "2 3");
+  b += txt(m.l + 34, 80, sc.muestra ? `mediana sin Sprint 4: ${n(sc.leadMedianaHs)} h (N=${sc.muestra})` : "", { size: 10, fill: PAL.ink });
   if (trello.leadTime.medianaHs != null) {
     const mx = y(trello.leadTime.medianaHs);
     b += line(mx, m.t - 10, mx, m.t + done.length * 20, PAL.red, "4 3");
-    b += txt(mx + 4, m.t - 14, `mediana ${n(trello.leadTime.medianaHs)} h`, { size: 10, fill: PAL.red });
+  }
+  if (sc.leadMedianaHs != null) {
+    const sx = y(sc.leadMedianaHs);
+    b += line(sx, m.t - 10, sx, m.t + done.length * 20, PAL.ink, "2 3");
   }
   done.forEach((t, i) => {
     const ty = m.t + i * 20;
@@ -117,7 +126,9 @@ function reviewQaChart() {
   const max = Math.max(100, ...done.map((t) => t.ratioCalidad));
   const y = (v) => m.l + (v / max) * iw;
   let b = txt(m.l, 26, "Permanencia en Review + QA sobre el cycle time (%)", { size: 16, weight: "bold" });
-  b += txt(m.l, 42, `N=${trello.calidad.muestra} · ratio medio ${n(trello.calidad.ratioMedio)} % · mediana ${n(trello.calidad.ratioMediana)} % · umbral 40 %`, { size: 11, fill: PAL.sub });
+  const sc = trello.sinCierreEnBloque || {};
+  const ref = sc.muestra ? ` · sin Sprint 4: ${n(sc.ratioMedio)} % (N=${sc.muestra})` : "";
+  b += txt(m.l, 42, `N=${trello.calidad.muestra} · ratio medio ${n(trello.calidad.ratioMedio)} %${ref} · umbral 40 %`, { size: 11, fill: PAL.sub });
   // umbral 40%
   const tx = y(40);
   b += line(tx, m.t - 10, tx, m.t + done.length * 20, PAL.red, "4 3");

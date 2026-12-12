@@ -1,5 +1,5 @@
 ﻿{
-    "generadoEn":  "2026-12-12T03:13:55Z",
+    "generadoEn":  "2026-12-12T21:10:39Z",
     "tablero":  "6a909599b5821284f96bb232",
     "tarjetasTotales":  153,
     "tarjetasDelEquipo":  38,
@@ -64,6 +64,18 @@
                                "ratioMedio":  17.582608695652176,
                                "ratioMediana":  12.2
                            },
+    "sinCierreEnBloque":  {
+                              "muestra":  26,
+                              "leadMediaHs":  131.14038461538462,
+                              "leadMedianaHs":  115.31,
+                              "leadMediaDias":  5.46,
+                              "leadMedianaDias":  4.8,
+                              "calidadMediaHoras":  25.311923076923076,
+                              "calidadMedianaHoras":  0.7,
+                              "ratioMedio":  15.553846153846157,
+                              "ratioMediana":  1.55,
+                              "superaUmbral40":  3
+                          },
     "tarjetas":  [
                      {
                          "id":  "6ad00dd2b54047b9fc827386",
@@ -1856,7 +1868,7 @@
                          "creada":  "2026-08-29 18:11",
                          "done":  null,
                          "leadHoras":  null,
-                         "calidadHoras":  2498.02,
+                         "calidadHoras":  2515.97,
                          "ratioCalidad":  null
                      },
                      {
@@ -1869,7 +1881,7 @@
                          "creada":  "2026-08-29 18:11",
                          "done":  null,
                          "leadHoras":  null,
-                         "calidadHoras":  2497.23,
+                         "calidadHoras":  2515.17,
                          "ratioCalidad":  null
                      },
                      {
@@ -1882,7 +1894,7 @@
                          "creada":  "2026-08-29 18:11",
                          "done":  null,
                          "leadHoras":  null,
-                         "calidadHoras":  2495.94,
+                         "calidadHoras":  2513.89,
                          "ratioCalidad":  null
                      },
                      {
@@ -1895,7 +1907,7 @@
                          "creada":  "2026-08-29 18:11",
                          "done":  null,
                          "leadHoras":  null,
-                         "calidadHoras":  2496.84,
+                         "calidadHoras":  2514.79,
                          "ratioCalidad":  null
                      },
                      {

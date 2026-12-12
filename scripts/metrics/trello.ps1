@@ -270,6 +270,28 @@ $reviewBlock = [pscustomobject]@{
     ratioMediana = Get-Median $revisionRatioValues
 }
 
+# El Sprint 4 se cerro en bloque: sus 9 tarjetas comparten el timestamp de Done y
+# por lo tanto el mismo Lead Time, y no registran paso por Review/QA. Ese cierre
+# administrativo mueve los agregados del tablero, asi que se mide tambien el
+# proceso sin el, que es la lectura representativa de los sprints cerrados.
+$sinCierre = @($conDone | Where-Object { $_.sprint -ne 'Sprint 4' })
+$sinCierreLead = @($sinCierre | ForEach-Object { [double]$_.leadHoras })
+$sinCierreQualityHours = @($sinCierre | ForEach-Object { [double]$_.calidadHoras })
+$sinCierreQualityRatio = @($sinCierre | Where-Object { $null -ne $_.ratioCalidad } | ForEach-Object { [double]$_.ratioCalidad })
+
+$sinCierreBlock = [pscustomobject]@{
+    muestra             = $sinCierre.Count
+    leadMediaHs         = Get-Mean $sinCierreLead
+    leadMedianaHs       = Get-Median $sinCierreLead
+    leadMediaDias       = if ($sinCierreLead.Count) { [math]::Round((Get-Mean $sinCierreLead) / 24, 2) } else { $null }
+    leadMedianaDias     = if ($sinCierreLead.Count) { [math]::Round((Get-Median $sinCierreLead) / 24, 2) } else { $null }
+    calidadMediaHoras   = Get-Mean $sinCierreQualityHours
+    calidadMedianaHoras = Get-Median $sinCierreQualityHours
+    ratioMedio          = Get-Mean $sinCierreQualityRatio
+    ratioMediana        = Get-Median $sinCierreQualityRatio
+    superaUmbral40      = @($sinCierreQualityRatio | Where-Object { $_ -gt 40 }).Count
+}
+
 $result = [pscustomobject]@{
     generadoEn                  = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
     tablero                     = $BoardId
@@ -280,6 +302,7 @@ $result = [pscustomobject]@{
     leadTime                    = $leadBlock
     calidad                     = $qualityBlock
     calidadConRevision          = $reviewBlock
+    sinCierreEnBloque           = $sinCierreBlock
     tarjetas                    = $rows
 }
 
@@ -304,6 +327,11 @@ Write-Host ("N={0} | media {1:N1} h | mediana {2:N1} h | ratio medio {3:N1}% | t
         $qualityBlock.muestra, $qualityBlock.mediaHoras, $qualityBlock.medianaHoras, $qualityBlock.ratioMedio, $qualityBlock.superaUmbral40)
 Write-Host ("  Solo tarjetas que pasaron por Review/QA: N={0} | media {1:N1} h | mediana {2:N2} h | ratio medio {3:N1}% | ratio mediana {4:N1}%" -f `
         $reviewBlock.muestra, $reviewBlock.mediaHoras, $reviewBlock.medianaHoras, $reviewBlock.ratioMedio, $reviewBlock.ratioMediana)
+
+Write-Host ''
+Write-Host '=== Proceso sin el cierre en bloque del Sprint 4 ===' -ForegroundColor Green
+Write-Host ("N={0} | Lead Time media {1:N2} dias | mediana {2:N2} dias | Review+QA media {3:N1} h | mediana {4:N2} h | ratio medio {5:N1}% | tarjetas > 40%: {6}" -f `
+        $sinCierreBlock.muestra, $sinCierreBlock.leadMediaDias, $sinCierreBlock.leadMedianaDias, $sinCierreBlock.calidadMediaHoras, $sinCierreBlock.calidadMedianaHoras, $sinCierreBlock.ratioMedio, $sinCierreBlock.superaUmbral40)
 
 Write-Host ''
 Write-Host ("Tarjetas sin accion createCard (fecha derivada del id): {0}" -f $sinCreateCard) -ForegroundColor DarkGray
