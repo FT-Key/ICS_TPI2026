@@ -269,5 +269,6 @@ prefijo del tablero ( TP5-xx ) y las ramas siguen la convención del CI ( feat/ 
 
 ## 13. Estado al cierre
 
-- **Velocity ya es calculable para los cuatro sprints** (TP2 24 SP, TP3 17 SP, TP4 42/40 SP, TP5 29 SP en curso): los SP se leen del `pluginData` de Scrum for Trello (`estimation`) y, si falta, de la etiqueta `SP N` (`scripts/metrics/trello.ps1`).
+- **Velocity de los cuatro sprints** (TP2 24 SP, TP3 17 SP, TP4 42/40 SP, TP5 29/29 SP): los SP se leen del `pluginData` de Scrum for Trello (`estimation`) y, si falta, de la etiqueta `SP N` (`scripts/metrics/trello.ps1`). Las 9 tarjetas del TP5 quedaron en `Done`, por lo que el Sprint 4 cierra al 100 %.
+- **Datos del informe al 12/12/2026.** El análisis de producto usa la rama `development` (commit `5ac894a`, backend acotado: 1.612 ncloc, 18 issues, deuda 25 min); el snapshot de repositorio completo (5.250 ncloc, 23 issues) queda como contexto en la sección 6.6 del informe.
 - **CI de Sonar en verde.** El job `sonar-analysis` ejecuta `begin`/`build`/`end` desde `ICS_TPI2026_backend` (la carpeta con el `.sln`); antes fallaba con *"None of the analyzed projects have a valid ProjectGuid"*. Se quitaron `sonar.sources`/`sonar.tests`, que el scanner for .NET ignora.
