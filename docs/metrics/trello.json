@@ -1,5 +1,5 @@
 ﻿{
-    "generadoEn":  "2026-12-11T20:01:47Z",
+    "generadoEn":  "2026-12-12T03:13:55Z",
     "tablero":  "6a909599b5821284f96bb232",
     "tarjetasTotales":  153,
     "tarjetasDelEquipo":  38,
@@ -37,26 +37,33 @@
                          "tarjetas":  9,
                          "tarjetasSinSp":  0,
                          "spComprometidos":  29,
-                         "spCompletados":  0,
-                         "velocity":  0,
-                         "ratioCumplimiento":  0
+                         "spCompletados":  29,
+                         "velocity":  29,
+                         "ratioCumplimiento":  100
                      }
                  ],
     "leadTime":  {
-                     "muestra":  26,
-                     "mediaHs":  131.14038461538462,
-                     "medianaHs":  115.31,
-                     "mediaDias":  5.46,
-                     "medianaDias":  4.8
+                     "muestra":  35,
+                     "mediaHs":  105.30799999999996,
+                     "medianaHs":  67.26,
+                     "mediaDias":  4.39,
+                     "medianaDias":  2.8
                  },
     "calidad":  {
-                    "muestra":  26,
-                    "mediaHoras":  25.311923076923076,
-                    "medianaHoras":  0.7,
-                    "ratioMedio":  15.553846153846157,
-                    "ratioMediana":  1.55,
+                    "muestra":  35,
+                    "mediaHoras":  18.803142857142859,
+                    "medianaHoras":  0.04,
+                    "ratioMedio":  11.554285714285717,
+                    "ratioMediana":  0.1,
                     "superaUmbral40":  3
                 },
+    "calidadConRevision":  {
+                               "muestra":  23,
+                               "mediaHoras":  28.613478260869567,
+                               "medianaHoras":  1.08,
+                               "ratioMedio":  17.582608695652176,
+                               "ratioMediana":  12.2
+                           },
     "tarjetas":  [
                      {
                          "id":  "6ad00dd2b54047b9fc827386",
@@ -1723,123 +1730,6 @@
                          "ratioCalidad":  null
                      },
                      {
-                         "id":  "6b1b0b773733040558a325ab",
-                         "tarjeta":  "[TP5-01] SonarCloud: proyecto publico, token y cobertura de la API",
-                         "sprint":  "Sprint 4",
-                         "sp":  3,
-                         "listaActual":  "Sprint 4",
-                         "enDone":  false,
-                         "creada":  "2026-12-10 17:28",
-                         "done":  null,
-                         "leadHoras":  null,
-                         "calidadHoras":  0,
-                         "ratioCalidad":  null
-                     },
-                     {
-                         "id":  "6b1b0b787f005d6e6f782661",
-                         "tarjeta":  "[TP5-02] Coverlet en OpenCover y analisis estatico en el pipeline",
-                         "sprint":  "Sprint 4",
-                         "sp":  3,
-                         "listaActual":  "Sprint 4",
-                         "enDone":  false,
-                         "creada":  "2026-12-10 17:28",
-                         "done":  null,
-                         "leadHoras":  null,
-                         "calidadHoras":  0,
-                         "ratioCalidad":  null
-                     },
-                     {
-                         "id":  "6b1b0b79bee2eb3e15f9065a",
-                         "tarjeta":  "[TP5-03] Metricas de producto: top 5 de complejidad, deuda y duplicacion",
-                         "sprint":  "Sprint 4",
-                         "sp":  5,
-                         "listaActual":  "Sprint 4",
-                         "enDone":  false,
-                         "creada":  "2026-12-10 17:28",
-                         "done":  null,
-                         "leadHoras":  null,
-                         "calidadHoras":  0,
-                         "ratioCalidad":  null
-                     },
-                     {
-                         "id":  "6b1b0b7a818e3480ec0400f8",
-                         "tarjeta":  "[TP5-04] Metricas de proceso: Velocity, Lead Time y Review/QA",
-                         "sprint":  "Sprint 4",
-                         "sp":  3,
-                         "listaActual":  "Sprint 4",
-                         "enDone":  false,
-                         "creada":  "2026-12-10 17:28",
-                         "done":  null,
-                         "leadHoras":  null,
-                         "calidadHoras":  0,
-                         "ratioCalidad":  null
-                     },
-                     {
-                         "id":  "6b1b0b7a5cd634a46ad55872",
-                         "tarjeta":  "[TP5-05] Metricas DORA: DF, CLT y MTTR desde GitHub Actions",
-                         "sprint":  "Sprint 4",
-                         "sp":  3,
-                         "listaActual":  "Sprint 4",
-                         "enDone":  false,
-                         "creada":  "2026-12-10 17:28",
-                         "done":  null,
-                         "leadHoras":  null,
-                         "calidadHoras":  0,
-                         "ratioCalidad":  null
-                     },
-                     {
-                         "id":  "6b1b0b7b1f80ec2fd19ed5b1",
-                         "tarjeta":  "[TP5-06] Matrices GQM de producto y de proceso",
-                         "sprint":  "Sprint 4",
-                         "sp":  2,
-                         "listaActual":  "Sprint 4",
-                         "enDone":  false,
-                         "creada":  "2026-12-10 17:28",
-                         "done":  null,
-                         "leadHoras":  null,
-                         "calidadHoras":  0,
-                         "ratioCalidad":  null
-                     },
-                     {
-                         "id":  "6b1b0b7c9de0532984ed4a48",
-                         "tarjeta":  "[TP5-07] Informe tecnico integrador TP5 (PDF)",
-                         "sprint":  "Sprint 4",
-                         "sp":  5,
-                         "listaActual":  "Sprint 4",
-                         "enDone":  false,
-                         "creada":  "2026-12-10 17:28",
-                         "done":  null,
-                         "leadHoras":  null,
-                         "calidadHoras":  0,
-                         "ratioCalidad":  null
-                     },
-                     {
-                         "id":  "6b1b0b7d72bad811131208fa",
-                         "tarjeta":  "[TP5-08] Plan PDCA de refactorizacion para los 3 componentes peores",
-                         "sprint":  "Sprint 4",
-                         "sp":  3,
-                         "listaActual":  "Sprint 4",
-                         "enDone":  false,
-                         "creada":  "2026-12-10 17:28",
-                         "done":  null,
-                         "leadHoras":  null,
-                         "calidadHoras":  0,
-                         "ratioCalidad":  null
-                     },
-                     {
-                         "id":  "6b1b0b7efba7f6f8e7067564",
-                         "tarjeta":  "[TP5-09] Tablero Sprint 4 con capturas de las metricas",
-                         "sprint":  "Sprint 4",
-                         "sp":  2,
-                         "listaActual":  "Sprint 4",
-                         "enDone":  false,
-                         "creada":  "2026-12-10 17:28",
-                         "done":  null,
-                         "leadHoras":  null,
-                         "calidadHoras":  0,
-                         "ratioCalidad":  null
-                     },
-                     {
                          "id":  "6a909a3797156f1924ec6be9",
                          "tarjeta":  "To do",
                          "sprint":  null,
@@ -1966,7 +1856,7 @@
                          "creada":  "2026-08-29 18:11",
                          "done":  null,
                          "leadHoras":  null,
-                         "calidadHoras":  2490.82,
+                         "calidadHoras":  2498.02,
                          "ratioCalidad":  null
                      },
                      {
@@ -1979,7 +1869,7 @@
                          "creada":  "2026-08-29 18:11",
                          "done":  null,
                          "leadHoras":  null,
-                         "calidadHoras":  2490.03,
+                         "calidadHoras":  2497.23,
                          "ratioCalidad":  null
                      },
                      {
@@ -1992,7 +1882,7 @@
                          "creada":  "2026-08-29 18:11",
                          "done":  null,
                          "leadHoras":  null,
-                         "calidadHoras":  2488.74,
+                         "calidadHoras":  2495.94,
                          "ratioCalidad":  null
                      },
                      {
@@ -2005,7 +1895,7 @@
                          "creada":  "2026-08-29 18:11",
                          "done":  null,
                          "leadHoras":  null,
-                         "calidadHoras":  2489.64,
+                         "calidadHoras":  2496.84,
                          "ratioCalidad":  null
                      },
                      {
@@ -2033,6 +1923,123 @@
                          "leadHoras":  null,
                          "calidadHoras":  0,
                          "ratioCalidad":  null
+                     },
+                     {
+                         "id":  "6b1b0b773733040558a325ab",
+                         "tarjeta":  "[TP5-01] SonarCloud: proyecto publico, token y cobertura de la API",
+                         "sprint":  "Sprint 4",
+                         "sp":  3,
+                         "listaActual":  "Done",
+                         "enDone":  true,
+                         "creada":  "2026-12-10 17:28",
+                         "done":  "2026-12-12 00:09",
+                         "leadHoras":  30.68,
+                         "calidadHoras":  0,
+                         "ratioCalidad":  0
+                     },
+                     {
+                         "id":  "6b1b0b787f005d6e6f782661",
+                         "tarjeta":  "[TP5-02] Coverlet en OpenCover y analisis estatico en el pipeline",
+                         "sprint":  "Sprint 4",
+                         "sp":  3,
+                         "listaActual":  "Done",
+                         "enDone":  true,
+                         "creada":  "2026-12-10 17:28",
+                         "done":  "2026-12-12 00:09",
+                         "leadHoras":  30.69,
+                         "calidadHoras":  0,
+                         "ratioCalidad":  0
+                     },
+                     {
+                         "id":  "6b1b0b79bee2eb3e15f9065a",
+                         "tarjeta":  "[TP5-03] Metricas de producto: top 5 de complejidad, deuda y duplicacion",
+                         "sprint":  "Sprint 4",
+                         "sp":  5,
+                         "listaActual":  "Done",
+                         "enDone":  true,
+                         "creada":  "2026-12-10 17:28",
+                         "done":  "2026-12-12 00:09",
+                         "leadHoras":  30.68,
+                         "calidadHoras":  0,
+                         "ratioCalidad":  0
+                     },
+                     {
+                         "id":  "6b1b0b7a818e3480ec0400f8",
+                         "tarjeta":  "[TP5-04] Metricas de proceso: Velocity, Lead Time y Review/QA",
+                         "sprint":  "Sprint 4",
+                         "sp":  3,
+                         "listaActual":  "Done",
+                         "enDone":  true,
+                         "creada":  "2026-12-10 17:28",
+                         "done":  "2026-12-12 00:09",
+                         "leadHoras":  30.68,
+                         "calidadHoras":  0,
+                         "ratioCalidad":  0
+                     },
+                     {
+                         "id":  "6b1b0b7a5cd634a46ad55872",
+                         "tarjeta":  "[TP5-05] Metricas DORA: DF, CLT y MTTR desde GitHub Actions",
+                         "sprint":  "Sprint 4",
+                         "sp":  3,
+                         "listaActual":  "Done",
+                         "enDone":  true,
+                         "creada":  "2026-12-10 17:28",
+                         "done":  "2026-12-12 00:09",
+                         "leadHoras":  30.68,
+                         "calidadHoras":  0,
+                         "ratioCalidad":  0
+                     },
+                     {
+                         "id":  "6b1b0b7b1f80ec2fd19ed5b1",
+                         "tarjeta":  "[TP5-06] Matrices GQM de producto y de proceso",
+                         "sprint":  "Sprint 4",
+                         "sp":  2,
+                         "listaActual":  "Done",
+                         "enDone":  true,
+                         "creada":  "2026-12-10 17:28",
+                         "done":  "2026-12-12 00:09",
+                         "leadHoras":  30.68,
+                         "calidadHoras":  0,
+                         "ratioCalidad":  0
+                     },
+                     {
+                         "id":  "6b1b0b7c9de0532984ed4a48",
+                         "tarjeta":  "[TP5-07] Informe tecnico integrador TP5 (PDF)",
+                         "sprint":  "Sprint 4",
+                         "sp":  5,
+                         "listaActual":  "Done",
+                         "enDone":  true,
+                         "creada":  "2026-12-10 17:28",
+                         "done":  "2026-12-12 00:09",
+                         "leadHoras":  30.68,
+                         "calidadHoras":  0,
+                         "ratioCalidad":  0
+                     },
+                     {
+                         "id":  "6b1b0b7d72bad811131208fa",
+                         "tarjeta":  "[TP5-08] Plan PDCA de refactorizacion para los 3 componentes peores",
+                         "sprint":  "Sprint 4",
+                         "sp":  3,
+                         "listaActual":  "Done",
+                         "enDone":  true,
+                         "creada":  "2026-12-10 17:28",
+                         "done":  "2026-12-12 00:09",
+                         "leadHoras":  30.68,
+                         "calidadHoras":  0,
+                         "ratioCalidad":  0
+                     },
+                     {
+                         "id":  "6b1b0b7efba7f6f8e7067564",
+                         "tarjeta":  "[TP5-09] Tablero Sprint 4 con capturas de las metricas",
+                         "sprint":  "Sprint 4",
+                         "sp":  2,
+                         "listaActual":  "Done",
+                         "enDone":  true,
+                         "creada":  "2026-12-10 17:28",
+                         "done":  "2026-12-12 00:09",
+                         "leadHoras":  30.68,
+                         "calidadHoras":  0,
+                         "ratioCalidad":  0
                      },
                      {
                          "id":  "6a909a589e0a9ed006ac9f12",

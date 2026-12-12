@@ -136,7 +136,7 @@ function reviewQaChart() {
 // --- 4. Top 5 complejidad ---------------------------------------------------
 function complexityChart() {
   const top = [...methods].sort((a, b) => Number(b.cc) - Number(a.cc)).slice(0, 5);
-  const W = 820, H = 360, m = { t: 70, r: 30, b: 90, l: 60 };
+  const W = 820, H = 410, m = { t: 70, r: 30, b: 130, l: 60 };
   const iw = W - m.l - m.r, ih = H - m.t - m.b;
   const max = Math.max(10, ...top.map((t) => Math.max(Number(t.cc), Number(t.cognitiva))));
   const y = (v) => m.t + ih - (v / max) * ih;
